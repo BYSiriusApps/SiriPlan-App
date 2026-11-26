@@ -54,6 +54,9 @@ export function ChangePlanButton({
   const toLite = targetPlan === "lite" && currentPlan !== "lite";
   const fromLite = currentPlan === "lite" && targetPlan !== "lite";
   const [liteAck, setLiteAck] = useState(false);
+  // Mini / Mini Lite'a geçişte fazla aktif personel pasife alınır (silinmez) — açık onay kutusu zorunlu.
+  const [staffOver, setStaffOver] = useState<number | null>(null);
+  const [staffAck, setStaffAck] = useState(false);
   const router = useRouter();
 
   async function handlePreview() {
@@ -65,6 +68,8 @@ export function ChangePlanButton({
         toast.error(data.error || tp("tutar_hesaplanamadi"));
         return;
       }
+      setStaffOver(typeof data.staffOverLimit === "number" ? data.staffOverLimit : null);
+      setStaffAck(false);
       setPreview(data as Preview);
     } catch {
       toast.error(tm("conn"));
@@ -79,7 +84,7 @@ export function ChangePlanButton({
       const res = await fetch("/api/stripe/change-plan", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: targetPlan, ...(toLite ? { acknowledge_data_loss: liteAck } : {}) }),
+        body: JSON.stringify({ plan: targetPlan, ...(toLite ? { acknowledge_data_loss: liteAck } : {}), ...(staffOver !== null ? { acknowledge_staff_deactivation: staffAck } : {}) }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || !data.ok) {
@@ -131,12 +136,21 @@ export function ChangePlanButton({
             </label>
           </div>
         )}
+        {staffOver !== null && (
+          <div className="rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-950/30 p-3 space-y-2 text-xs">
+            <p>{tp("staff_deactivate_warning", { count: staffOver })}</p>
+            <label className="flex items-start gap-2 cursor-pointer">
+              <input type="checkbox" className="mt-0.5" checked={staffAck} onChange={(e) => setStaffAck(e.target.checked)} />
+              <span className="font-medium">{tp("staff_deactivate_ack")}</span>
+            </label>
+          </div>
+        )}
         {fromLite && <p className="text-xs text-muted-foreground">{tp("lite_upgrade_info")}</p>}
         <div className="flex gap-2">
           <button
             type="button"
             onClick={handleChange}
-            disabled={loading || (toLite && !liteAck)}
+            disabled={loading || (toLite && !liteAck) || (staffOver !== null && !staffAck)}
             className="flex-1 flex items-center justify-center gap-2 py-2.5 rounded-xl font-semibold bg-primary text-primary-foreground hover:bg-primary/90 disabled:opacity-50"
           >
             {loading && <Loader2 className="h-4 w-4 animate-spin" />}

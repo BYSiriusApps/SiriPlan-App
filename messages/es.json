@@ -4192,7 +4192,9 @@
       "confirm_and_pay": "Confirmar y pagar {amount}",
       "lite_warning": "En Mini Lite no se guardan registros de clientes ni historial de citas. Puedes exportar tu historial actual durante 30 días; después se elimina de forma permanente. Esta acción no se puede deshacer.",
       "lite_ack": "Entiendo que mis datos se eliminarán de forma permanente después de 30 días y lo acepto.",
-      "lite_upgrade_info": "Al pasar desde Mini Lite no hay historial de citas anteriores; el registro empieza desde el momento del cambio."
+      "lite_upgrade_info": "Al pasar desde Mini Lite no hay historial de citas anteriores; el registro empieza desde el momento del cambio.",
+      "staff_deactivate_warning": "Este plan incluye 1 miembro del equipo activo; ahora tienes {count} activos. Tras el cambio, solo el registro del propietario seguirá activo y los demás se desactivarán. Los registros del personal, las citas y el historial NO se eliminan; podrás reactivar al personal al mejorar el plan.",
+      "staff_deactivate_ack": "Entiendo que el personal adicional se desactivará y lo acepto."
     },
     "planSec": {
       "bir_hata_olustu": "Ha ocurrido un error.",
@@ -4265,7 +4267,8 @@
       "plan_business_f2": "Asistente de IA (autorrespuesta WA/IG)",
       "plan_business_f3": "Soporte prioritario",
       "plan_business_f4": "Integraciones personalizadas",
-      "lite_confirm": "Mini Lite no guarda registros de clientes; los datos se eliminan de forma automática y permanente cuando se completa o cancela una cita. ¿Quieres continuar?"
+      "lite_confirm": "Mini Lite no guarda registros de clientes; los datos se eliminan de forma automática y permanente cuando se completa o cancela una cita. ¿Quieres continuar?",
+      "staff_deactivate_confirm": "Mini / Mini Lite incluye 1 miembro del equipo activo; ahora tienes {count} activos. Si continúas, solo el registro del propietario seguirá activo y los demás se desactivarán (no se eliminan; podrás reactivarlos al mejorar el plan). ¿Continuar?"
     },
     "pwaKart": {
       "uygulamayi_telefona_ekle_wid": "Añadir app al teléfono (Widget)",

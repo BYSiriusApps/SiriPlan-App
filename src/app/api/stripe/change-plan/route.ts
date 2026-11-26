@@ -76,10 +76,14 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // Mini'ye düşerken aktif personel sayısı planın sınırını aşıyorsa değişiklik yapılmaz.
+  // Mini / Mini Lite'a düşerken aktif personel sayısı planın sınırını aşıyorsa değişiklik ENGELLENMEZ;
+  // fazla personel plan uygulanınca pasife alınır (silinmez). Önce kullanıcıdan açık onay istenir.
   const blockingStaff = await activeStaffBlockingPlan(member.org_id, plan);
-  if (blockingStaff !== null) {
-    return NextResponse.json({ error: staffBlockingMessage(blockingStaff), code: "STAFF_OVER_PLAN_LIMIT" }, { status: 409 });
+  if (blockingStaff !== null && body?.acknowledge_staff_deactivation !== true) {
+    return NextResponse.json(
+      { error: staffBlockingMessage(blockingStaff), code: "STAFF_DEACTIVATION_ACK_REQUIRED", activeStaffCount: blockingStaff },
+      { status: 409 }
+    );
   }
 
   const stripe = getStripe();

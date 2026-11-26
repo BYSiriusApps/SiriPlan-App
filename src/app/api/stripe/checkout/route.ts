@@ -54,11 +54,12 @@ export async function POST(req: NextRequest) {
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
 
-  const { plan, annual, consent, acknowledge_data_loss } = await req.json() as {
+  const { plan, annual, consent, acknowledge_data_loss, acknowledge_staff_deactivation } = await req.json() as {
     plan: PlanKey;
     annual: boolean;
     consent?: { distanceSales?: boolean; immediateStart?: boolean };
     acknowledge_data_loss?: boolean;
+    acknowledge_staff_deactivation?: boolean;
   };
   const planConfig = PLANS[plan];
   if (!planConfig) return NextResponse.json({ error: "Invalid plan" }, { status: 400 });
@@ -124,10 +125,14 @@ export async function POST(req: NextRequest) {
     );
   }
 
-  // Mini'ye geçerken aktif personel sayısı planın sınırını aşıyorsa satın almaya izin verilmez.
+  // Mini / Mini Lite'a geçerken aktif personel sayısı planın sınırını aşıyorsa: satın alma ENGELLENMEZ;
+  // fazla personel ödeme tamamlanınca pasife alınır (silinmez). Kullanıcıdan önce açık onay istenir.
   const blockingStaff = await activeStaffBlockingPlan(member.org_id, plan);
-  if (blockingStaff !== null) {
-    return NextResponse.json({ error: staffBlockingMessage(blockingStaff), code: "STAFF_OVER_PLAN_LIMIT" }, { status: 409 });
+  if (blockingStaff !== null && acknowledge_staff_deactivation !== true) {
+    return NextResponse.json(
+      { error: staffBlockingMessage(blockingStaff), code: "STAFF_DEACTIVATION_ACK_REQUIRED", activeStaffCount: blockingStaff },
+      { status: 409 }
+    );
   }
 
   // Deneme süresi yalnızca bir defa verilir: org kayıt sırasında zaten kendi

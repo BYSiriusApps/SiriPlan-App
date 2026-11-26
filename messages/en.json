@@ -4192,7 +4192,9 @@
       "confirm_and_pay": "Confirm and pay {amount}",
       "lite_warning": "On Mini Lite, customer records and appointment history are not kept. You can export your existing history for 30 days; after that it is permanently deleted. This cannot be undone.",
       "lite_ack": "I understand my data will be permanently deleted after 30 days and I accept this.",
-      "lite_upgrade_info": "Coming from Mini Lite there is no past appointment history; record keeping starts from the moment you switch."
+      "lite_upgrade_info": "Coming from Mini Lite there is no past appointment history; record keeping starts from the moment you switch.",
+      "staff_deactivate_warning": "This plan includes 1 active staff member; you currently have {count} active staff. After the switch only the owner's staff record stays active and the others are deactivated. Staff records, appointments and history are NOT deleted; you can reactivate staff when you upgrade.",
+      "staff_deactivate_ack": "I understand the extra staff will be deactivated and I accept this."
     },
     "planSec": {
       "bir_hata_olustu": "An error occurred.",
@@ -4265,7 +4267,8 @@
       "plan_business_f2": "AI assistant (WA/IG auto-reply)",
       "plan_business_f3": "Priority support",
       "plan_business_f4": "Custom integrations",
-      "lite_confirm": "Mini Lite does not keep customer records; data is deleted automatically and permanently when an appointment is completed or cancelled. Do you want to continue?"
+      "lite_confirm": "Mini Lite does not keep customer records; data is deleted automatically and permanently when an appointment is completed or cancelled. Do you want to continue?",
+      "staff_deactivate_confirm": "Mini / Mini Lite includes 1 active staff member; you currently have {count} active staff. If you continue, only the owner's staff record stays active and the others are deactivated (not deleted; you can reactivate them when you upgrade). Continue?"
     },
     "pwaKart": {
       "uygulamayi_telefona_ekle_wid": "Add App to Phone (Widget)",

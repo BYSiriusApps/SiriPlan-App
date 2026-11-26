@@ -55,3 +55,17 @@ Tek kaynak: `src/lib/pricing.ts` (fiyat), `src/lib/entitlements.ts` (limitler/WA
 
 Yerel testler (sahte DB / pglite) deponun dışında yazıldı; çalıştırılan kapsam: 60 SQL + 97 rota/geçiş testi
 (persistent regresyonları dahil). Gerçek Supabase / Stripe / Meta ile uçtan uca denenmedi.
+
+## Mini / Mini Lite'a geçişte fazla personel
+
+Mini ve Mini Lite 1 aktif personeldir. Denemede/Pro'da birden fazla aktif personeli olan işletme bu planlara
+geçerken **hata almaz** ve **veri kaybetmez**:
+
+- Satın alma (`/api/stripe/checkout`) ve plan değiştirme (`/api/stripe/change-plan`) fazla personel varsa
+  409 `STAFF_DEACTIVATION_ACK_REQUIRED` (+ `activeStaffCount`) döner; UI onay ister (plan-sec: onay penceresi,
+  ChangePlanButton: zorunlu onay kutusu — önizleme `staffOverLimit` döner). Sunucu `acknowledge_staff_deactivation: true` olmadan ilerlemez.
+- Plan **ödeme/geçiş başarılı olunca** (`applyPlanToOrg`, webhook dahil — Stripe portalı geçişleri de) `enforceSingleActiveStaff`
+  fazla personeli **pasife alır, silmez**. Aktif kalan: sahibin bağlı olduğu personel kaydı, yoksa en eski aktif personel.
+  Denetim kaydı: `staff.deactivated_by_plan_change` (yalnızca id'ler). Randevu/prim/geçmiş yerinde kalır.
+- Plan yükselince pasif personel kendiliğinden açılmaz; personel sayfasından yeniden etkinleştirilebilir.
+- Starter/Pro/Business geçişlerinde personele dokunulmaz.
