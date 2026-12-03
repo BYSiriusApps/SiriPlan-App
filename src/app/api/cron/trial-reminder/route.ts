@@ -108,7 +108,12 @@ export async function POST(req: NextRequest) {
       {
         business_name: org.name,
         end_date: org.trial_ends_at
-          ? new Date(org.trial_ends_at).toLocaleDateString("tr-TR", { timeZone: "Europe/Istanbul" })
+          ? new Date(org.trial_ends_at).toLocaleDateString(
+              ({ tr: "tr-TR", en: "en-GB", ru: "ru-RU", ar: "ar", de: "de-DE", es: "es-ES" } as Record<string, string>)[
+                (org.locale ?? "tr").toLowerCase()
+              ] ?? "tr-TR",
+              { timeZone: "Europe/Istanbul" }
+            )
           : "-",
       },
       org.locale
