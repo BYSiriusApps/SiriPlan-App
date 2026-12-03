@@ -175,12 +175,24 @@ export default function PlanSecPage() {
     if (planKey === "lite" && !window.confirm(tp("lite_confirm"))) return;
     setLoading(planKey);
     try {
-      const res = await fetch("/api/stripe/checkout", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ plan: planKey, annual, consent, ...(planKey === "lite" ? { acknowledge_data_loss: true } : {}) }),
-      });
-      const data = await res.json();
+      const post = (extra: Record<string, boolean> = {}) =>
+        fetch("/api/stripe/checkout", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ plan: planKey, annual, consent, ...(planKey === "lite" ? { acknowledge_data_loss: true } : {}), ...extra }),
+        });
+      let res = await post();
+      let data = await res.json();
+      // Mini / Mini Lite tek personeldir: fazla aktif personel silinmez, ödeme sonrası pasife alınır.
+      // Sunucu önce açık onay ister; onaylanırsa aynı istek onayla tekrarlanır (hata ekranı yok).
+      if (data?.code === "STAFF_DEACTIVATION_ACK_REQUIRED") {
+        if (!window.confirm(tp("staff_deactivate_confirm", { count: Number(data.activeStaffCount) || 2 }))) {
+          setLoading(null);
+          return;
+        }
+        res = await post({ acknowledge_staff_deactivation: true });
+        data = await res.json();
+      }
       if (data.url) {
         window.location.href = data.url;
       } else {

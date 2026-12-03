@@ -4192,7 +4192,9 @@
       "confirm_and_pay": "Bestätigen und {amount} zahlen",
       "lite_warning": "Bei Mini Lite werden weder Kundenkartei noch Terminverlauf gespeichert. Ihren bisherigen Verlauf können Sie 30 Tage lang exportieren; danach wird er endgültig gelöscht. Das kann nicht rückgängig gemacht werden.",
       "lite_ack": "Ich verstehe, dass meine Daten nach 30 Tagen endgültig gelöscht werden, und stimme zu.",
-      "lite_upgrade_info": "Beim Wechsel von Mini Lite gibt es keinen früheren Terminverlauf; die Datenspeicherung beginnt ab dem Wechsel."
+      "lite_upgrade_info": "Beim Wechsel von Mini Lite gibt es keinen früheren Terminverlauf; die Datenspeicherung beginnt ab dem Wechsel.",
+      "staff_deactivate_warning": "Dieser Tarif enthält 1 aktive Person im Team; aktuell haben Sie {count} aktive Mitarbeitende. Nach dem Wechsel bleibt nur der Datensatz der Inhaberin bzw. des Inhabers aktiv, die übrigen werden deaktiviert. Mitarbeiterdaten, Termine und Verlauf werden NICHT gelöscht; beim Upgrade können Sie Mitarbeitende wieder aktivieren.",
+      "staff_deactivate_ack": "Ich verstehe, dass die übrigen Mitarbeitenden deaktiviert werden, und stimme zu."
     },
     "planSec": {
       "bir_hata_olustu": "Ein Fehler ist aufgetreten.",
@@ -4265,7 +4267,8 @@
       "plan_business_f2": "KI-Assistent (WA/IG Auto-Reply)",
       "plan_business_f3": "Prioritäts-Support",
       "plan_business_f4": "Individuelle Integrationen",
-      "lite_confirm": "Mini Lite speichert keine Kundendaten; Daten werden nach Abschluss oder Absage eines Termins automatisch und endgültig gelöscht. Möchten Sie fortfahren?"
+      "lite_confirm": "Mini Lite speichert keine Kundendaten; Daten werden nach Abschluss oder Absage eines Termins automatisch und endgültig gelöscht. Möchten Sie fortfahren?",
+      "staff_deactivate_confirm": "Mini / Mini Lite enthält 1 aktive Person im Team; aktuell haben Sie {count} aktive Mitarbeitende. Wenn Sie fortfahren, bleibt nur der Datensatz der Inhaberin bzw. des Inhabers aktiv, die übrigen werden deaktiviert (nicht gelöscht; beim Upgrade können Sie sie wieder aktivieren). Fortfahren?"
     },
     "pwaKart": {
       "uygulamayi_telefona_ekle_wid": "App zum Smartphone hinzufügen (Widget)",

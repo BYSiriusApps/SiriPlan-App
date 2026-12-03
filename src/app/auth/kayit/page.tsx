@@ -352,7 +352,7 @@ export default function KayitPage() {
           const checkoutRes = await fetch("/api/stripe/checkout", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ plan: purchaseIntent.plan, annual: purchaseIntent.annual, consent: purchaseConsent }),
+            body: JSON.stringify({ plan: purchaseIntent.plan, annual: purchaseIntent.annual, consent: purchaseConsent, ...(purchaseIntent.plan === "lite" ? { acknowledge_data_loss: true } : {}) }),
           });
           const checkoutData = await checkoutRes.json();
           if (checkoutRes.ok && checkoutData.url) {

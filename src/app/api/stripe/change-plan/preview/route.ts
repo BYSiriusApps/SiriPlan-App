@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getActiveMember } from "@/lib/active-org";
+import { activeStaffBlockingPlan } from "@/lib/stripe/plan-guard";
 import { getStripe, PLANS, type PlanKey } from "@/lib/stripe/config";
 import { createClient } from "@/lib/supabase/server";
 import { isMobileApp } from "@/lib/mobile-app";
@@ -78,6 +79,8 @@ export async function GET(req: NextRequest) {
       // kuruş cinsinden; negatifse hesaba kredi olarak yazılır, şimdi tahsilat yok
       amountDue: preview.amount_due,
       total: preview.total,
+      // Mini / Mini Lite'a geçişte pasife alınacak personel olacaksa toplam aktif sayı (yoksa null) — UI onay ister.
+      staffOverLimit: await activeStaffBlockingPlan(member.org_id, plan),
     });
   } catch {
     return NextResponse.json({ error: "Tutar hesaplanamadı" }, { status: 502 });

@@ -3,6 +3,7 @@ import { PLANS, type PlanKey } from "./config";
 import { getOrgAddons } from "./addons";
 import { syncBranchesFromParent } from "@/lib/branches";
 import { isEphemeralPlan, RETENTION_GRACE_DAYS } from "@/lib/data-retention";
+import { enforceSingleActiveStaff, isSingleStaffPlan } from "./plan-guard";
 
 /** Webhook ve change-plan endpoint'i arasında paylaşılan tek plan-uygulama mantığı — ikisi ayrı kopya tutarsa zamanla birbirinden sapar. */
 export async function applyPlanToOrg(orgId: string, plan: PlanKey | "trial", subscriptionStatus?: string) {
@@ -37,6 +38,9 @@ export async function applyPlanToOrg(orgId: string, plan: PlanKey | "trial", sub
   } else if (!isEphemeralPlan(plan) && isEphemeralPlan(prevPlan)) {
     await supabase.from("organizations").update({ data_retention_until: null }).eq("id", orgId);
   }
+  // Mini / Mini Lite tek personeldir: denemeden/Pro'dan geçişte fazla aktif personel SİLİNMEZ, pasife alınır
+  // (veri kaybı yok; plan yükselince yeniden etkinleştirilebilir). Stripe portalından gelen geçişleri de kapsar.
+  if (isSingleStaffPlan(plan)) await enforceSingleActiveStaff(orgId);
   // Şubeler (Ek Şube paketi) ana işletmenin planını miras alır. Şube yoksa no-op, asla fırlatmaz.
   await syncBranchesFromParent(orgId);
 }
