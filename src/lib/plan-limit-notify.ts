@@ -56,7 +56,7 @@ Satın aldığınız ek mesaj paketi tükendi ve bu dönemki plan hakkınız da 
     if (chatId && telegramOn) tasks.push(sendTelegramMessage(chatId, message));
     const wa = (org as { whatsapp_number?: string | null }).whatsapp_number;
     if (wa && whatsappOn) {
-      // Önce onaylı ŞABLON (24 saatlik pencereye takılmaz; yalnızca TR organizasyonlar), olmazsa/başarısızsa
+      // Önce onaylı ŞABLON (24 saatlik pencereye takılmaz; org diline göre), olmazsa/başarısızsa
       // eski serbest metin (pencere açıksa teslim olur). Hiçbir adım diğerini kırmaz.
       const tplPurpose = kind === "pack_empty" ? "wa_paket_bitti" : kind === "full" ? "wa_kota_doldu" : "wa_kota_uyari";
       const orgInfo = org as { name?: string | null; locale?: string | null };
@@ -64,14 +64,14 @@ Satın aldığınız ek mesaj paketi tükendi ve bu dönemki plan hakkınız da 
       tasks.push(
         (async () => {
           let sent = false;
-          if ((orgInfo.locale ?? "tr") === "tr") {
-            sent = await sendInternalTemplate(
-              wa,
-              tplPurpose,
-              { business_name: orgInfo.name ?? "", used: String(used), limit: String(limit) },
-              "tr"
-            ).catch(() => false);
-          }
+          // Şablon 6 dilde hazır; org dili bunların dışındaysa TR şablon gider.
+          const loc = (orgInfo.locale ?? "tr").toLowerCase();
+          sent = await sendInternalTemplate(
+            wa,
+            tplPurpose,
+            { business_name: orgInfo.name ?? "", used: String(used), limit: String(limit) },
+            ["tr", "en", "ru", "ar", "de", "es"].includes(loc) ? loc : "tr"
+          ).catch(() => false);
           if (!sent) await sendWhatsAppMessage(wa, plain);
         })()
       );

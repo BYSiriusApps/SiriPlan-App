@@ -17,9 +17,9 @@ function hasTemplateFor(purpose: OnboardingPurpose, locale: string): boolean {
     case "ar":
       return !!def.metaNameAr;
     case "de":
-      return !!(def.metaNameDe && process.env.WA_TEMPLATES_DE_ES === "1");
+      return !!def.metaNameDe;
     case "es":
-      return !!(def.metaNameEs && process.env.WA_TEMPLATES_DE_ES === "1");
+      return !!def.metaNameEs;
     default:
       return false;
   }

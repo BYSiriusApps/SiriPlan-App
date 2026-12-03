@@ -62,7 +62,16 @@ export async function sendInternalTemplate(
     }
   }
 
-  const deEsLive = process.env.WA_TEMPLATES_DE_ES === "1";
+  // Onboarding (hoş geldin / deneme hatırlatma) ve WA kota bildirimi şablonları 6 dilde ayrı onaylandı: de/es için
+  // WA_TEMPLATES_DE_ES bayrağı gerekmez ve yabancı kullanıcıya Türkçe şablon ASLA düşmez.
+  const isOnboarding =
+    purpose === "hosgeldin" ||
+    purpose === "deneme_2gun" ||
+    purpose === "deneme_bitti" ||
+    purpose === "wa_kota_uyari" ||
+    purpose === "wa_kota_doldu" ||
+    purpose === "wa_paket_bitti";
+  const deEsLive = isOnboarding || process.env.WA_TEMPLATES_DE_ES === "1";
   if (deEsLive && locale === "de" && def.metaNameDe) {
     if (await attempt(def.metaNameDe, "de")) return true;
   }
@@ -78,6 +87,7 @@ export async function sendInternalTemplate(
   if (locale === "ar" && def.metaNameAr) {
     if (await attempt(def.metaNameAr, "ar")) return true;
   }
+  if (isOnboarding && locale !== "tr") return false;
   if (!def.metaName) return false;
   return attempt(def.metaName, "tr");
 }

@@ -105,3 +105,14 @@ Yeni paket alana ya da hakkınız yenilenene kadar müşterilerinize otomatik on
 
 SiriPlan Ekibi
 ```
+
+---
+
+# Çok dilli sürümler (3 Ara 2026)
+
+Yukarıdaki 6 şablonun en/ru/ar/de/es çevirileri Meta'da APPROVED. Adlar `<tr_ad>_<dil>`
+(ör. `siriplan_hosgeldin_v1_en`, `siriplan_wa_kota_doldu_v1_de`); kodda `internal-registry.ts`.
+Metin kaynağı: `scripts/_tmp/submit_onboarding_i18n.mjs`, `scripts/_tmp/submit_quota_i18n.mjs`.
+Davranış: dil seçimi organizasyon `locale` alanından; dilinde şablon yoksa Türkçe şablon yabancıya GİTMEZ
+(onboarding: mesaj atlanır; kota: eski Telegram/serbest metin/push yolu). de/es için `WA_TEMPLATES_DE_ES`
+bayrağı bu 6 şablonda gerekmez.
