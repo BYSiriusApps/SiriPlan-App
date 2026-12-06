@@ -71,12 +71,22 @@ export function PushToggle() {
   return (
     <div className="space-y-1">
       <label
-        className={`flex items-center justify-between gap-3 p-2.5 rounded-lg border border-border text-sm ${
-          disabled ? "text-muted-foreground" : "cursor-pointer"
+        className={`flex items-center justify-between gap-3 p-3 rounded-lg border text-sm ${
+          disabled
+            ? "border-border text-muted-foreground"
+            : state === "on"
+              ? "border-primary/40 cursor-pointer"
+              : "border-primary/60 bg-primary/5 font-medium cursor-pointer"
         }`}
       >
         <span>{t("label")}</span>
-        <Checkbox checked={state === "on"} disabled={disabled} onCheckedChange={(c) => onToggle(!!c)} />
+        <Checkbox
+          className="size-5"
+          boxClassName={state === "on" ? "size-5" : "size-5 border-2 border-primary"}
+          checked={state === "on"}
+          disabled={disabled}
+          onCheckedChange={(c) => onToggle(!!c)}
+        />
       </label>
       {state === "unsupported" && <p className="text-[11px] text-muted-foreground">{t("unsupported")}</p>}
       {state === "denied" && <p className="text-[11px] text-muted-foreground">{t("denied")}</p>}

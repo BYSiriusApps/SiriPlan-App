@@ -58,6 +58,35 @@ export async function PATCH(req: NextRequest) {
 
   let staffId = member.staff_id;
 
+  // Mini / Mini Lite tek personeldir: sahibin üyeliği bir personel kaydına bağlı değilse ama
+  // işletmede zaten TEK aktif personel varsa, ikinci bir aktif kayıt eklemeye çalışmak (DB
+  // tetikleyicisi reddeder) yerine o kayıt sahibin üyeliğine bağlanır. Yalnızca sahip için,
+  // yalnızca org'da tam 1 aktif personel varsa ve o kayıt başka bir üyeliğe bağlı değilse.
+  if (!staffId && member.role === "owner" && (member.organizations?.plan === "mini" || member.organizations?.plan === "lite")) {
+    const { data: actives } = await admin
+      .from("staff")
+      .select("id")
+      .eq("org_id", member.org_id)
+      .eq("is_active", true)
+      .limit(2);
+    if (actives && actives.length === 1) {
+      const candidate = actives[0].id as string;
+      const { count: linked } = await admin
+        .from("org_members")
+        .select("user_id", { count: "exact", head: true })
+        .eq("org_id", member.org_id)
+        .eq("staff_id", candidate);
+      if ((linked ?? 0) === 0) {
+        await admin
+          .from("org_members")
+          .update({ staff_id: candidate })
+          .eq("org_id", member.org_id)
+          .eq("user_id", user.id);
+        staffId = candidate;
+      }
+    }
+  }
+
   if (staffId) {
     const { data: before } = await admin
       .from("staff")
