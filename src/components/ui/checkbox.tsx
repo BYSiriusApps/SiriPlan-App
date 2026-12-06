@@ -6,12 +6,15 @@ import { cn } from "@/lib/utils"
 
 function Checkbox({
   className,
+  boxClassName,
   checked,
   onCheckedChange,
   id,
   disabled,
 }: {
   className?: string
+  /** Görünen kutunun ek sınıfları (varsayılan görünümü etkilemez). */
+  boxClassName?: string
   checked?: boolean
   onCheckedChange?: (checked: boolean) => void
   id?: string
@@ -32,6 +35,7 @@ function Checkbox({
           "size-4 rounded border border-input bg-background transition-colors flex items-center justify-center",
           checked && "border-primary bg-primary",
           disabled && "opacity-50",
+          boxClassName,
         )}
       >
         {checked && <Check className="size-3 stroke-[3] text-primary-foreground" />}
