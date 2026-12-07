@@ -46,3 +46,23 @@ Uygulama:
 - Bu numaralar yalnızca demo/test org'u içindir; başka kiracıya (organizasyona)
   dokunma, canlı müşteri verisini değiştirme.
 - Test bitince oluşturulan test randevularını iptal/temizle (müşteri kaydı silinmez).
+
+# Periyodik canlı mesaj testi (2-3 günde bir) — ATLANMAZ
+
+Mesajlaşma hattının sessizce bozulmadığını erken yakalamak için **her 2-3 günde bir**
+(oturum başında `docs/PERIYODIK-TEST.md` içindeki son tur tarihine bak; 3 günü geçtiyse
+turu HEMEN yap, kullanıcı hatırlatmasa bile, başka işe geçmeden önce):
+
+1. **Şablon turu:** `npx tsx scripts/periyodik-mesaj-testi.mts` — hoş geldin, deneme 2 gün/bitti,
+   kota %80/%100/paket bitti (sahip `5553287509`) + personel yeni randevu/talep (`5355032634`);
+   her turda dönüşümlü 3 farklı dil (tr/en/ru/ar/de/es hepsi sırayla döner). Dil vermek için argüman: `en,ar,de`.
+2. **Randevu akışı turu (demo org, yukarıdaki test numaralarıyla):** karışık dillerde (demo müşterinin
+   `preferred_language` değerini tura göre değiştir) test randevusu oluştur → onay → hatırlatma → yeni saat
+   önerisi/revize → iptal akışlarından en az 3'ünü tetikle; bildirimlerin sahip + personel numarasına
+   geldiğini doğrula. Test randevularını iptal/temizle, müşteri kaydını silme.
+3. **Kayıt turu (ayda bir yeterli):** personel test numarasıyla canlı yeni kayıt aç → hoş geldin mesajı gelsin →
+   test org + kullanıcıyı sil (`ZZ Kayit Testi*`).
+4. Sonucu (başarısız şablonlar dahil) `docs/PERIYODIK-TEST.md` tablosuna tarih + diller + sonuçla ekle ve
+   kullanıcıya kısaca bildir. Başarısızlık varsa nedenini (Meta durum/jeton/kota) araştırıp raporla.
+
+Yalnızca demo/test org ve test numaraları; gerçek müşteri numarasına ASLA mesaj tetikleme.
