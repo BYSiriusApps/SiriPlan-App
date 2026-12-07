@@ -9,8 +9,9 @@ import {
   LayoutDashboard, Calendar, BookOpen, Users, UserCog,
   Scissors, Megaphone, BarChart3, Import, Settings,
   CreditCard, Wallet, ChevronRight, ShieldCheck, ListPlus, Globe, Inbox, Package, Ticket,
-  HelpCircle, CircleUser,
+  HelpCircle, CircleUser, Link2, Copy, Check, MessageCircle,
 } from "lucide-react";
+import { toast } from "sonner";
 import { OrgSwitcher } from "@/components/dashboard/OrgSwitcher";
 import { Badge } from "@/components/ui/badge";
 import { ThemePicker } from "@/components/layout/ThemePicker";
@@ -88,6 +89,7 @@ interface SidebarProps {
   activeOrgId?: string;
   memberships?: { org_id: string; role: string; org_name: string }[];
   isPlatformAdmin?: boolean;
+  orgSlug?: string;
 }
 
 export function Sidebar({
@@ -99,6 +101,7 @@ export function Sidebar({
   activeOrgId,
   memberships = [],
   isPlatformAdmin = false,
+  orgSlug,
 }: SidebarProps) {
   const { pendingWorkCount } = useDashboardBadges();
   const isIOSApp = useIsIOSNativeApp();
@@ -106,6 +109,29 @@ export function Sidebar({
   const pathname = usePathname();
   const t = useTranslations("dashboard");
   const [isLegalOpen, setIsLegalOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const bookingLink = orgSlug
+    ? `${process.env.NEXT_PUBLIC_APP_URL ?? "https://siriplan.com"}/r/${orgSlug}`
+    : "";
+
+  async function copyLink() {
+    if (!bookingLink) return;
+    try {
+      await navigator.clipboard.writeText(bookingLink);
+      setCopied(true);
+      toast.success(t("bookingLinkCopied"));
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.error(t("bookingLinkCopyFailed"));
+    }
+  }
+
+  function shareOnWhatsApp() {
+    if (!bookingLink) return;
+    const text = t("bookingLinkShareText", { link: bookingLink });
+    window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
+  }
 
   const daysLeft = trialDaysLeft(trialEndsAt);
   const planLabel =
@@ -186,7 +212,10 @@ export function Sidebar({
         </div>
       )}
 
-      <nav className="flex-1 px-3 py-3 space-y-0.5 overflow-y-auto">
+      {/* Menü + online randevu linki + araçlar tek kaydırılabilir blokta:
+          dil/tema/çıkış butonları menü başlıklarının hemen altında durur. */}
+      <div className="flex-1 overflow-y-auto">
+      <nav className="px-3 py-3 space-y-0.5">
         {visibleItems.map((item) => {
           const Icon = item.icon;
           const isActive =
@@ -233,7 +262,43 @@ export function Sidebar({
         })}
       </nav>
 
-      {/* Bottom — theme picker */}
+      {/* Online randevu linki — tüm paketlerde menüden erişilebilir */}
+      {bookingLink && (
+        <div className="mx-3 mb-2 p-3 rounded-xl border border-sidebar-border bg-sidebar-accent/30 space-y-2">
+          <p className="text-[11px] font-semibold text-sidebar-foreground/70 flex items-center gap-1.5">
+            <Link2 className="h-3.5 w-3.5 shrink-0" />
+            <span className="truncate">{t("bookingLinkTitle")}</span>
+          </p>
+          <a
+            href={bookingLink}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block text-[11px] text-sidebar-primary truncate hover:underline"
+          >
+            {bookingLink.replace(/^https?:\/\//, "")}
+          </a>
+          <div className="flex gap-1.5">
+            <button
+              type="button"
+              onClick={copyLink}
+              className="flex-1 flex items-center justify-center gap-1 h-7 rounded-lg border border-sidebar-border text-[11px] font-medium text-sidebar-foreground/80 hover:bg-sidebar-accent/60 transition-colors cursor-pointer"
+            >
+              {copied ? <Check className="h-3 w-3" /> : <Copy className="h-3 w-3" />}
+              {t("bookingLinkCopy")}
+            </button>
+            <button
+              type="button"
+              onClick={shareOnWhatsApp}
+              className="flex-1 flex items-center justify-center gap-1 h-7 rounded-lg border border-sidebar-border text-[11px] font-medium text-sidebar-foreground/80 hover:bg-sidebar-accent/60 transition-colors cursor-pointer"
+            >
+              <MessageCircle className="h-3 w-3" />
+              {t("bookingLinkShare")}
+            </button>
+          </div>
+        </div>
+      )}
+
+      {/* Araçlar — menü başlıklarının hemen altında */}
       <div className="px-4 py-4 space-y-3 border-t border-sidebar-border">
         <div className="flex items-center justify-between px-1">
           <button
@@ -254,6 +319,7 @@ export function Sidebar({
         </div>
 
         <LogoutButton />
+      </div>
       </div>
       <LegalNoticeModal isOpen={isLegalOpen} onOpenChange={setIsLegalOpen} />
     </aside>
