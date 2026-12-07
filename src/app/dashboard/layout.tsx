@@ -78,6 +78,7 @@ export default async function DashboardLayout({ children }: { children: React.Re
               activeOrgId={org.id}
               memberships={memberships}
               isPlatformAdmin={isAdmin}
+              orgSlug={org.slug}
             />
           </div>
 
