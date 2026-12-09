@@ -21,6 +21,7 @@ for (const loc of langs) {
   results[`${loc}/hosgeldin`] = await sendOnboardingWa(OWNER, "hosgeldin", { owner_name: "Test", business_name: biz }, loc);
   results[`${loc}/deneme_2gun`] = await sendOnboardingWa(OWNER, "deneme_2gun", { business_name: biz, end_date: new Date(Date.now() + 2 * 86400000).toLocaleDateString("tr-TR") }, loc);
   results[`${loc}/deneme_bitti`] = await sendOnboardingWa(OWNER, "deneme_bitti", { business_name: biz }, loc);
+  results[`${loc}/odeme_basarisiz`] = await sendOnboardingWa(OWNER, "odeme_basarisiz", { business_name: biz }, loc);
   const q = { business_name: biz, used: "320", limit: "400" };
   results[`${loc}/kota_uyari`] = await sendInternalTemplate(OWNER, "wa_kota_uyari", q, loc);
   results[`${loc}/kota_doldu`] = await sendInternalTemplate(OWNER, "wa_kota_doldu", { ...q, used: "400" }, loc);

@@ -29,6 +29,7 @@ export async function GET(req: NextRequest) {
     results[`${loc}/hosgeldin`] = await sendOnboardingWa(OWNER_TEST, "hosgeldin", { owner_name: "Test", business_name: BIZ }, loc);
     results[`${loc}/deneme_2gun`] = await sendOnboardingWa(OWNER_TEST, "deneme_2gun", { business_name: BIZ, end_date: "-" }, loc);
     results[`${loc}/deneme_bitti`] = await sendOnboardingWa(OWNER_TEST, "deneme_bitti", { business_name: BIZ }, loc);
+    results[`${loc}/odeme_basarisiz`] = await sendOnboardingWa(OWNER_TEST, "odeme_basarisiz", { business_name: BIZ }, loc);
     const q = { business_name: BIZ, used: "320", limit: "400" };
     results[`${loc}/kota_uyari`] = await sendInternalTemplate(OWNER_TEST, "wa_kota_uyari", q, loc);
     results[`${loc}/kota_doldu`] = await sendInternalTemplate(OWNER_TEST, "wa_kota_doldu", { ...q, used: "400" }, loc);
