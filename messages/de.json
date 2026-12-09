@@ -1634,7 +1634,8 @@
       "buyError": "Die Zahlungsseite konnte nicht geöffnet werden. Bitte versuchen Sie es erneut.",
       "buySuccess": "Zahlung erhalten. Ihr Guthaben wird in Kürze aktualisiert.",
       "buyCanceled": "Zahlung abgebrochen.",
-      "manageLink": "Zusatzpakete kaufen / Details"
+      "manageLink": "Zusatzpakete kaufen / Details",
+      "manageLinkMobile": "Details"
     },
     "menuLabel": "Menü",
     "calendarHourColumn": "UHRZEIT",
@@ -1680,6 +1681,12 @@
       "pushNotifBody": "Erhalten Sie neue Buchungen und Anfragen auf Ihrem Telefon, selbst wenn die App geschlossen ist: Aktivieren Sie das Kontrollkästchen und erlauben Sie Benachrichtigungen. Dies wird pro Gerät aktiviert. Inhaber und Manager erhalten alle Benachrichtigungen; Mitarbeiter erhalten nur die ihnen zugewiesenen.",
       "staffPermissionsTitle": "Mitarbeiterberechtigungen",
       "staffPermissionsBody": "Hier legen Sie fest, was jedes Teammitglied im Panel sehen und tun kann (Kunden-Telefonnummern, Berichte, Termin stornieren usw.). Beim Versenden einer Einladung wählen Sie auch eine Rolle (Mitarbeiter / Manager) sowie Feinabstimmungen. Mitarbeiter können ihre eigenen Berechtigungen auf der Seite 'Mein Konto' einsehen, diese jedoch nicht ändern.",
+      "servicesTitle": "Leistungen hinzufügen",
+      "servicesBody": "Damit Kunden online buchen können, brauchen Sie mindestens eine Leistung. Im linken Menü unter Leistungen → '+ Neue Leistung' Name, Dauer und Preis eingeben; auf Ihrem Buchungslink wählen Kunden aus dieser Liste.",
+      "servicesBtn": "Leistungen öffnen",
+      "billingTitle": "Abonnement, Tarife und Zusatzpakete",
+      "billingBody": "Tarif starten/upgraden, zusätzliche WhatsApp-Nachrichtenpakete sowie KI-Assistent / Zusatzfiliale kaufen Sie auf unserer Website: Melden Sie sich im Computer- oder Handy-Browser bei siriplan.com an und öffnen Sie die Seite Abonnement. Die Zahlung erfolgt sicher über Stripe; in der mobilen App gibt es keine Käufe.",
+      "billingBtn": "Abonnement-Seite öffnen",
       "doneTitle": "Sie sind fertig!",
       "doneBody": "Drücken Sie beim Ausfüllen jedes Bereichs auf die Schaltfläche Speichern, die unten auf der Seite angeheftet bleibt – Ihre Angaben werden erst beim Speichern gespeichert. Informationen zu Lagerverwaltung, Kalender, Panel-Personalisierung und allem weiteren finden Sie im Benutzerhandbuch. Sie können diese Tour jederzeit über 'Einrichtungstour neu starten' unter der Überschrift Einstellungen erneut öffnen.",
       "openGuideBtn": "Benutzerhandbuch öffnen",
@@ -1752,6 +1759,14 @@
       "unlimited": "Unbegrenzt",
       "contactSupport": "Support kontaktieren",
       "appStoreNote": "Ihr Kontotarif und Ihre Nutzungsgrenzen werden oben angezeigt.",
+      "howToBuyTitle": "Wie funktionieren Käufe?",
+      "howToBuyItems": [
+        "Tarif starten / upgraden: die Tarif-Schaltflächen auf dieser Seite.",
+        "Zusätzliches WhatsApp-Nachrichtenpaket: die Karte \"WhatsApp-Nachrichtenkontingent\" unten.",
+        "KI-Assistent / Zusatzfiliale: der Bereich \"Zusatzpakete\" unten (bei bezahlten Abos).",
+        "Karte ändern und Rechnungen: die Schaltfläche \"Abrechnung & Zahlungsmethode verwalten\"."
+      ],
+      "howToBuyNote": "Alle Käufe erfolgen auf dieser Webseite (siriplan.com im Computer- oder Handy-Browser). Die Zahlung erfolgt sicher über Stripe; in der mobilen App gibt es keine Käufe.",
       "compareAndStart": "Tarife vergleichen & Abonnement starten",
       "upgradeToPro": "Auf Pro upgraden",
       "changeToPlan": "Zu Tarif {plan} wechseln",
@@ -2538,9 +2553,10 @@
           "paragraphs": [
             "Tarife: Die Tarife Mini Lite, Mini, Starter, Pro und Business sind fest und transparent. Keine Angebotseinholungen oder Warten auf Vertreter. Jedes Konto beginnt mit einer 14-tägigen kostenlosen Testphase.",
             "Tarifdetails: Zeigen Sie Ihren aktuellen Tarif, Ihre Limits und Ihren Rechnungsverlauf unter Einstellungen → Abonnement an.",
-            "Ihr Abonnement ist mit SiriPlan verknüpft und wird unabhängig von App-Stores verwaltet. Bei Fragen zu Upgrades oder zur Abrechnung wenden Sie sich an den Support: info@bysirius.com · WhatsApp +90 535 503 26 34.",
+            "Käufe: Tarif starten/upgraden, zusätzliche WhatsApp-Nachrichtenpakete sowie KI-Assistent / Zusatzfiliale werden nur auf unserer Website gekauft — melden Sie sich im Computer- oder Handy-Browser bei siriplan.com an und öffnen Sie Einstellungen → Abonnement. Die Zahlung erfolgt sicher über Stripe; in der mobilen App gibt es keine Käufe. Fragen: info@bysirius.com · WhatsApp +90 535 503 26 34.",
             "Tarifunterschiede: Mini Lite — 1 Mitarbeiter, 150 Termine und 300 WhatsApp-Nachrichten pro Monat, Buchungslink, automatische Nachrichten (Bestätigung/Erinnerung/Absage); keine Kundenkartei und kein Terminverlauf (Daten werden nach Abschluss des Termins automatisch gelöscht), keine Berichte/Lager/Pakete. Mini — 1 Mitarbeiter, 200 Termine und 400 WhatsApp-Nachrichten pro Monat, Buchungslink, Kundenkartei, Lagerbestand/Barcode, Pakete, Einnahmen-Ausgaben & MwSt., CSV-Export. Starter — 1 Filiale, 8 Mitarbeiter, unbegrenzte Termine, Buchungslink, Lagerbestand/Barcode, Pakete, Warteliste, Einnahmen-Ausgaben & MwSt., 500 WhatsApp-Nachrichten pro Monat inklusive (Bestätigungen + Erinnerungen), Treuekarte, 1 Kampagne pro Monat, CSV-Export. Pro — unbegrenztes Personal, 1.500 WhatsApp-Nachrichten pro Monat inklusive, Sprachassistent, Website-Modus, PDF-Berichte, Kampagnen, Kunden-Score und Mitarbeiter der Woche. Business — bis zu 5 Filialen, 3.000 WhatsApp-Nachrichten pro Monat inklusive, alle Pro-Funktionen, KI-WhatsApp/IG-Assistent und individuelle Integrationen. Das Kontingent für WhatsApp-Terminnachrichten erneuert sich monatlich zum Jahrestag Ihres Abostarts; ist es aufgebraucht, können Sie unter Einstellungen → Abonnement ein Zusatz-Nachrichtenpaket kaufen. WhatsApp-Kampagnennachrichten sind von diesem Kontingent getrennt und werden über das eigene WhatsApp-Business-Konto des Betriebs gesendet."
-          ]
+          ],
+          "mobileNote": "Ihr Abonnement ist mit Ihrem SiriPlan-Konto verknüpft und unabhängig von App-Stores. Bei Fragen erreichen Sie unser Support-Team: info@bysirius.com · WhatsApp +90 535 503 26 34."
         },
         "sadakat": {
           "title": "17. CRM & Treuepunkte",
@@ -2619,7 +2635,8 @@
             },
             {
               "q": "Warum gibt es in der Smartphone-App keine Zahlung / kein Upgrade?",
-              "a": "Abonnements werden im Web verwaltet, unabhängig von App-Stores. Kontaktieren Sie siriplan.com oder info@bysirius.com für Tarifänderungen."
+              "a": "Abonnements werden im Web verwaltet, unabhängig von App-Stores. Kontaktieren Sie siriplan.com oder info@bysirius.com für Tarifänderungen.",
+              "webOnly": true
             },
             {
               "q": "Muss ich die Terminnachrichten selbst senden?",
@@ -2768,7 +2785,8 @@
             },
             {
               "label": "Abonnement:",
-              "desc": "Die mobile App hat keinen Kaufbildschirm; Tarifänderungen werden auf der Website oder über den Support vorgenommen."
+              "desc": "Die mobile App hat keinen Kaufbildschirm; Tarifänderungen werden auf der Website oder über den Support vorgenommen.",
+              "webOnly": true
             }
           ]
         }

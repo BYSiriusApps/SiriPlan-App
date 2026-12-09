@@ -27,7 +27,8 @@ export type WaInternalPurpose =
   | "deneme_bitti"
   | "wa_kota_uyari"
   | "wa_kota_doldu"
-  | "wa_paket_bitti";
+  | "wa_paket_bitti"
+  | "odeme_basarisiz";
 
 export interface WaInternalTemplateDef {
   purpose: WaInternalPurpose;
@@ -145,5 +146,18 @@ export const WA_INTERNAL_TEMPLATES: Record<WaInternalPurpose, WaInternalTemplate
     metaNameDe: "siriplan_wa_paket_bitti_v1_de",
     metaNameEs: "siriplan_wa_paket_bitti_v1_es",
     bodyParamOrder: ["business_name", "used", "limit"],
+  },
+  // Abonelik ödemesi alınamadı (Stripe invoice.payment_failed → api/webhooks/stripe). İşletme sahibine,
+  // SiriPlan utility hattından; uygulama dışı iletişim olduğu için siriplan.com linki içerir (mağaza
+  // kuralları uygulama İÇİ yönlendirmeyi kısıtlar). Metinler: docs/WA-ONBOARDING-SABLONLARI.md.
+  odeme_basarisiz: {
+    purpose: "odeme_basarisiz",
+    metaName: "siriplan_odeme_basarisiz_v1",
+    metaNameEn: "siriplan_odeme_basarisiz_v1_en",
+    metaNameRu: "siriplan_odeme_basarisiz_v1_ru",
+    metaNameAr: "siriplan_odeme_basarisiz_v1_ar",
+    metaNameDe: "siriplan_odeme_basarisiz_v1_de",
+    metaNameEs: "siriplan_odeme_basarisiz_v1_es",
+    bodyParamOrder: ["business_name"],
   },
 };

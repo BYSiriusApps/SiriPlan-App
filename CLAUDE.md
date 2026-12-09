@@ -56,7 +56,7 @@ turu HEMEN yap, kullanıcı hatırlatmasa bile, başka işe geçmeden önce):
 0. **Otomatik şablon turu (bulutta):** Vercel cron `/api/cron/test-mesajlari` her 3 günde bir aynı şablon turunu
    sabit test numaralarına kendisi gönderir (DB'ye dokunmaz); başarısızlıkta platform admine Telegram uyarısı atar.
    Aşağıdaki 1. madde elle/yedek tur içindir; elle turu yalnızca cron çalışmadıysa ya da Telegram uyarısı geldiyse yap.
-1. **Şablon turu:** `npx tsx scripts/periyodik-mesaj-testi.mts` — hoş geldin, deneme 2 gün/bitti,
+1. **Şablon turu:** `npx tsx scripts/periyodik-mesaj-testi.mts` — hoş geldin, deneme 2 gün/bitti, ödeme alınamadı,
    kota %80/%100/paket bitti (sahip `5553287509`) + personel yeni randevu/talep (`5355032634`);
    her turda dönüşümlü 3 farklı dil (tr/en/ru/ar/de/es hepsi sırayla döner). Dil vermek için argüman: `en,ar,de`.
 2. **Randevu akışı turu (demo org, yukarıdaki test numaralarıyla):** karışık dillerde (demo müşterinin

@@ -227,15 +227,18 @@ const KNOWLEDGE_BASE: { keywords: string[]; answer: string; nativeAnswer?: strin
       "SiriPlan kullanım kılavuzuna, 24 slaytlık interaktif sunuma ve detaylı adım adım kurulum rehberlerine panelin sol menüsündeki 'Kullanım Kılavuzu' sayfasından (/dashboard/rehber) ulaşabilirsiniz. Bu sayfa içerikleri kopyalama korumalıdır.",
   },
   {
-    keywords: ["ödeme yap", "abonelik", "plan seç", "mini plan", "starter", "pro plan", "business plan", "plan fiyat", "kredi kartı", "deneme süresi", "stripe", "mobil ödeme", "ios ödeme", "android ödeme"],
+    keywords: ["ödeme yap", "abonelik", "plan seç", "plan yükselt", "planı yükselt", "satın al", "ek paket", "mesaj paketi", "paket satın", "kart değiş", "fatura yönet", "mini plan", "starter", "pro plan", "business plan", "plan fiyat", "kredi kartı", "deneme süresi", "stripe", "mobil ödeme", "ios ödeme", "android ödeme"],
     nativeAnswer:
-      "Hesabınızın planını ve kullanım limitlerini Ayarlar → Abonelik sayfasından görebilirsiniz. Mobil mağaza politikaları nedeniyle iOS/Android uygulamaları içinden doğrudan ödeme yapılamamaktadır; ödemelerinizi web tarayıcınızdan yapabilirsiniz. " +
-      "Destek için: " + CONTACT_LINE,
+      "Hesabınızın planını ve kullanım limitlerini Ayarlar → Abonelik sayfasından görebilirsiniz. Aboneliğiniz SiriPlan hesabınıza bağlıdır ve uygulama mağazalarından bağımsızdır. Hesap ve abonelik sorularınız için " +
+      "destek ekibimize ulaşabilirsiniz: " + CONTACT_LINE,
     answer:
       "Planlarımız Mini Lite, Mini, Starter, Pro ve Business olarak 14 gün ücretsiz deneme ile başlar; deneme boyunca Pro seviyesindeki araçlar (sesli asistan, kampanya, website modu, müşteri skoru, PDF rapor) açıktır. Mini Lite: tek kişilik, kayıt tutmaz (müşteri kaydı/geçmiş/rapor/export yok, randevu tamamlanınca veya iptal edilince veriler otomatik silinir), ayda 150 randevu ve 300 WhatsApp mesajı. Mini: tek kişilik, 1 personel (ek personel daveti yok), ayda 200 randevu ve 400 müşteri WhatsApp mesajı (%80 ve %100'de sahibe bildirim gelir), randevu linki, stok/barkod, paket takibi, gelir-gider & KDV; Pro araçları (sesli asistan, kampanya vb.) deneme sonrası kapalıdır. Starter: 1 şube, 8 personel, stok/barkod, paket takibi, bekleme listesi, gelir-gider & KDV, ayda 500 WhatsApp mesajı dahil (onay + hatırlatma), ayda 1 kampanya. Pro: sınırsız personel, ayda 1.500 WhatsApp mesajı dahil + yukarıdaki araçlar. Business: 5 şubeye kadar, ayda 3.000 WhatsApp mesajı dahil + AI WhatsApp/IG asistanı. Dahil WhatsApp randevu mesajı hakkı (Mini Lite 300 · Mini 400 · Starter 500 · Pro 1.500 · Business 3.000; denemede 100) abonelik başlangıç tarihinin aylık yıldönümünde yenilenir; dolunca satın alınan ek mesaj paketi kullanılır, o da yoksa otomatik mesaj gitmez ama randevular kaydedilir. WhatsApp kampanya mesajları bu haktan ayrıdır; işletmenin kendi WhatsApp Business hesabından gider. Kalan hak Hesabım, Ayarlar ve Ayarlar → Abonelik sayfalarında görünür. " +
       "Güncel fiyatlar (aylık, yıllık parantezde): " + PRICES_TOKEN + ". Yıllık ödemede yaklaşık %18 indirim vardır. " +
       "Ek paketler (yalnızca aylık; ödenen Starter/Pro/Business aboneleri Ayarlar → Abonelik → Ek Paketler bölümünden alır): " + ADDONS_TOKEN + ". " +
       "Mevcut planınızı, kullanım limitlerinizi ve fatura geçmişinizi Ayarlar → Abonelik sayfasından görebilirsiniz. " +
+      "Satın alma nasıl yapılır (yalnızca web sitesinden — bilgisayar ya da telefon tarayıcısıyla siriplan.com'a giriş yapın; mobil uygulamada satın alma yoktur): " +
+      "1) Plan başlatma / yükseltme: Ayarlar → Abonelik sayfasındaki plan butonları. 2) Ek WhatsApp mesaj paketi: aynı sayfadaki \"WhatsApp mesaj hakkı\" kartı. " +
+      "3) AI Asistan / Ek Şube: aynı sayfadaki \"Ek Paketler\" bölümü. 4) Kart değişikliği ve faturalar: \"Fatura & Ödeme Yöntemini Yönet\" butonu. Ödeme Stripe ile güvenli şekilde alınır. " +
       "Aboneliğiniz SiriPlan hesabınıza bağlıdır; plan yükseltme, yenileme veya faturalandırma sorularınız için: " + CONTACT_LINE,
   },
   {

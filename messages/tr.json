@@ -1519,7 +1519,8 @@
       "buyError": "Ödeme sayfası açılamadı. Lütfen tekrar deneyin.",
       "buySuccess": "Ödemeniz alındı. Bakiyeniz kısa süre içinde güncellenir.",
       "buyCanceled": "Ödeme iptal edildi.",
-      "manageLink": "Ek paket satın al / ayrıntılar"
+      "manageLink": "Ek paket satın al / ayrıntılar",
+      "manageLinkMobile": "Ayrıntılar"
     },
     "menuLabel": "Menü",
     "calendarHourColumn": "SAAT",
@@ -1565,6 +1566,12 @@
       "pushNotifBody": "Yeni randevu ve talepler uygulama kapalıyken de telefonunuza gelsin: kutuyu işaretleyip izin verin. Her cihazda ayrı açılır. Salon sahibi ve yöneticiler tüm bildirimleri, personel yalnızca kendine atananları alır.",
       "staffPermissionsTitle": "Personel Yetkileri",
       "staffPermissionsBody": "Buradan her personelin panelde neleri görüp yapabileceğini ayarlarsınız (müşteri telefonları, raporlar, randevu iptali vb.). Davet gönderirken de rol (Personel / Yönetici) + ince ayar seçersiniz. Personel kendi yetkilerini Hesabım sayfasında görebilir ama değiştiremez.",
+      "servicesTitle": "Hizmetlerinizi ekleyin",
+      "servicesBody": "Müşterilerin online randevu alabilmesi için en az bir hizmet gerekir. Sol menüde Hizmetler → '+ Yeni Hizmet' ile hizmet adını, süresini ve fiyatını girin; randevu linkinizde müşteriler bu listeden seçer.",
+      "servicesBtn": "Hizmetler sayfasını aç",
+      "billingTitle": "Abonelik, plan ve ek paketler",
+      "billingBody": "Plan başlatma/yükseltme, ek WhatsApp mesaj paketi ve AI Asistan / Ek Şube alımları web sitemizden yapılır: bilgisayar ya da telefon tarayıcısıyla siriplan.com'a giriş yapıp Abonelik sayfasını açın. Ödeme Stripe ile güvenli alınır; mobil uygulamada satın alma yoktur.",
+      "billingBtn": "Abonelik sayfasını aç",
       "doneTitle": "Hazırsınız!",
       "doneBody": "Her bölümü doldurdukça sayfanın altına yapışık duran Kaydet düğmesine basın — girdiğiniz bilgiler yalnızca kaydettiğinizde saklanır. Stok yönetimi, takvim, panel kişiselleştirme ve diğer tüm konular için Kullanım Kılavuzu'na göz atın; bu turu istediğiniz zaman Ayarlar başlığının altındaki 'Kurulum turunu tekrar başlat' ile yeniden açabilirsiniz.",
       "openGuideBtn": "Kullanım Kılavuzunu Aç",
@@ -1637,6 +1644,14 @@
       "unlimited": "Sınırsız",
       "contactSupport": "Destek ile iletişime geçin",
       "appStoreNote": "Hesabınızın planı ve kullanım limitleri yukarıda görünür.",
+      "howToBuyTitle": "Satın alma nasıl yapılır?",
+      "howToBuyItems": [
+        "Plan başlatma / yükseltme: bu sayfadaki plan butonları.",
+        "Ek WhatsApp mesaj paketi: aşağıdaki \"WhatsApp mesaj hakkı\" kartı.",
+        "AI Asistan / Ek Şube: aşağıdaki \"Ek Paketler\" bölümü (ücretli aboneliklerde).",
+        "Kart değişikliği ve faturalar: \"Fatura & Ödeme Yöntemini Yönet\" butonu."
+      ],
+      "howToBuyNote": "Tüm satın almalar bu web sayfasından yapılır (bilgisayar veya telefon tarayıcısıyla siriplan.com). Ödeme Stripe ile güvenli alınır; mobil uygulamada satın alma yoktur.",
       "compareAndStart": "Planları Karşılaştır & Aboneliği Başlat",
       "upgradeToPro": "Pro'ya Yükselt",
       "changeToPlan": "{plan} Planına Geç",
@@ -2423,9 +2438,10 @@
           "paragraphs": [
             "Planlar: Mini Lite, Mini, Starter, Pro ve Business planlarının tamamı sabit ve şeffaf yapıdadır; teklif alma / temsilci bekleme adımı yoktur. Her yeni hesap 14 gün ücretsiz deneme ile başlar.",
             "Plan bilgileriniz: Mevcut planınızı, kullanım limitlerinizi ve fatura geçmişinizi Ayarlar → Abonelik sayfasından görüntüleyebilirsiniz.",
-            "Aboneliğiniz SiriPlan hesabınıza bağlıdır ve uygulama mağazalarından bağımsız olarak yönetilir. Plan yükseltme, yenileme veya faturalandırmayla ilgili sorularınız için destek ekibimizle iletişime geçin: info@bysirius.com · WhatsApp +90 535 503 26 34.",
+            "Satın alma: Plan başlatma/yükseltme, ek WhatsApp mesaj paketi ve AI Asistan / Ek Şube alımları yalnızca web sitemizden yapılır — bilgisayar ya da telefon tarayıcısıyla siriplan.com'a giriş yapıp Ayarlar → Abonelik sayfasını açın. Ödeme Stripe ile güvenli alınır; mobil uygulamada satın alma yoktur. Sorularınız için: info@bysirius.com · WhatsApp +90 535 503 26 34.",
             "Plan farkları: Mini Lite — 1 personel, ayda 150 randevu ve 300 WhatsApp mesajı, randevu linki, otomatik onay/hatırlatma/iptal mesajları; müşteri kaydı ve randevu geçmişi tutulmaz (randevu tamamlanınca veriler otomatik silinir), rapor/stok/paket takibi yoktur. Mini — 1 personel, ayda 200 randevu ve 400 WhatsApp mesajı, randevu linki, müşteri kaydı, stok/barkod, paket takibi, gelir-gider ve KDV, CSV export. Starter — 1 şube, 8 personel, sınırsız randevu, randevu linki, stok/barkod, paket takibi, bekleme listesi, gelir-gider ve KDV, ayda 500 WhatsApp mesajı dahil (onay + hatırlatma), sadakat kartı, ayda 1 kampanya, CSV export. Pro — sınırsız personel, ayda 1.500 WhatsApp mesajı dahil, sesli asistan, website modu, PDF rapor, kampanya, müşteri skoru ve Haftanın Elemanı. Business — 5 şubeye kadar, ayda 3.000 WhatsApp mesajı dahil, tüm Pro özellikleri, AI WhatsApp/IG asistanı ve özel entegrasyonlar. WhatsApp randevu mesajı hakkı abonelik başlangıç tarihinizin aylık yıldönümünde yenilenir; dolunca Ayarlar → Abonelik'ten ek mesaj paketi alabilirsiniz. WhatsApp kampanya mesajları bu haktan ayrıdır; işletmenin kendi WhatsApp Business hesabından gider."
-          ]
+          ],
+          "mobileNote": "Aboneliğiniz SiriPlan hesabınıza bağlıdır ve uygulama mağazalarından bağımsızdır. Sorularınız için destek ekibimize ulaşabilirsiniz: info@bysirius.com · WhatsApp +90 535 503 26 34."
         },
         "sadakat": {
           "title": "17. Müşteri Yönetimi & Sadakat Puanları",
@@ -2504,7 +2520,8 @@
             },
             {
               "q": "Telefonumdaki uygulamada ödeme/plan yükseltme neden yok?",
-              "a": "Abonelik mağazalardan bağımsız web üzerinden yönetilir. Plan işlemleri için siriplan.com veya info@bysirius.com."
+              "a": "Abonelik mağazalardan bağımsız web üzerinden yönetilir. Plan işlemleri için siriplan.com veya info@bysirius.com.",
+              "webOnly": true
             },
             {
               "q": "Randevu mesajlarını ben mi göndereceğim?",
@@ -2653,7 +2670,8 @@
             },
             {
               "label": "Abonelik:",
-              "desc": "Mobil uygulamada satın alma yüzeyi yoktur; plan işlemleri web sitesinden veya destek ekibinden yapılır."
+              "desc": "Mobil uygulamada satın alma yüzeyi yoktur; plan işlemleri web sitesinden veya destek ekibinden yapılır.",
+              "webOnly": true
             }
           ]
         }

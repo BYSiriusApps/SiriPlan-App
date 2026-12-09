@@ -17,10 +17,11 @@
  * Kolon henüz yoksa yazım sessizce başarısız olur, tur yine de kapanır.
  */
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
+import { useIsMobileApp } from "@/lib/use-mobile-app";
 import { GlassCard3D } from "@/components/ui/GlassCard3D";
 import { Button } from "@/components/ui/button";
 import { Compass, X, ChevronLeft, ChevronRight, ChevronDown, ChevronUp, Sparkles, BookOpen } from "lucide-react";
@@ -51,7 +52,14 @@ function tourParamActive(): boolean {
  * entegrasyonlar/Telegram → online randevu ayarları (randevu dilimi) →
  * otomatik WhatsApp mesajları → (gizli) manuel WhatsApp metni → çalışma saatleri.
  */
-type Step = { key: string; target?: string };
+type Step = {
+  key: string;
+  target?: string;
+  /** Balonda ek düğme: turu bitirip bu sayfaya götürür (etiket: tour.<labelKey>). */
+  action?: { href: string; labelKey: string };
+  /** Native uygulamada (App Store / Play Store) gösterilmez — satın alma yönlendirmesi içerir. */
+  webOnly?: boolean;
+};
 
 /** İşletme sahibi / yönetici turu — ayarlar sayfasında çalışır. */
 const STEPS: Step[] = [
@@ -65,6 +73,9 @@ const STEPS: Step[] = [
   { key: "autoMessage", target: "auto-message" },
   { key: "workingHours", target: "working-hours" },
   { key: "staffPermissions", target: "staff-permissions" },
+  // Hizmetler ve abonelik ayarlar sayfasında değil → ortalanmış kart + ilgili sayfaya düğme.
+  { key: "services", action: { href: "/dashboard/hizmetler", labelKey: "servicesBtn" } },
+  { key: "billing", action: { href: "/dashboard/abonelik", labelKey: "billingBtn" }, webOnly: true },
   { key: "done" },
 ];
 
@@ -188,7 +199,7 @@ type Rect = { top: number; left: number; width: number; height: number };
 
 export function OnboardingTour({
   orgId,
-  steps = STEPS,
+  steps: allSteps = STEPS,
   basePath = "/dashboard/ayarlar",
   personalOnly = false,
 }: {
@@ -202,6 +213,8 @@ export function OnboardingTour({
 }) {
   const t = useTranslations("dashboard.tour");
   const router = useRouter();
+  const nativeApp = useIsMobileApp();
+  const steps = useMemo(() => allSteps.filter((s) => !(nativeApp && s.webOnly)), [allSteps, nativeApp]);
   const [active, setActive] = useState(false);
   const [idx, setIdx] = useState(0);
   const [rect, setRect] = useState<Rect | null>(null);
@@ -413,6 +426,19 @@ export function OnboardingTour({
         <div className="px-4 pb-3 pt-2">
           <p className="font-heading text-sm font-bold text-foreground">{t(`${step.key}Title`)}</p>
           <p className="mt-1 text-[13px] leading-relaxed text-muted-foreground">{t(`${step.key}Body`)}</p>
+          {step.action && (
+            <button
+              onClick={() => {
+                const href = step.action!.href;
+                finish();
+                router.push(href);
+              }}
+              className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg bg-primary/10 px-2.5 py-1.5 text-[12px] font-semibold text-primary transition-colors hover:bg-primary/15"
+            >
+              <ChevronRight className="h-3.5 w-3.5" />
+              {t(step.action.labelKey)}
+            </button>
+          )}
           {isLast && (
             <button
               onClick={() => {
