@@ -107,7 +107,8 @@ export async function WaUsageCard({
 
         {variant === "summary" && (
           <Link href="/dashboard/abonelik#whatsapp-kredi" className="inline-block text-sm font-semibold text-primary hover:underline">
-            {t("manageLink")}
+            {/* Native uygulamada satın alma çağrısı yok (App Store 3.1.1 / Play ödeme politikası): nötr etiket. */}
+            {mobileApp ? t("manageLinkMobile") : t("manageLink")}
           </Link>
         )}
       </CardContent>

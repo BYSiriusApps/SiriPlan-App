@@ -11,7 +11,7 @@ import { formatPrice, getPricingCurrencyFromHeaders } from "@/lib/pricing";
 import { getTranslations, getLocale } from "next-intl/server";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { CheckCircle2, CreditCard, Zap, Sparkles, Building2, Mail, Users, CalendarDays, Megaphone, type LucideIcon } from "lucide-react";
+import { CheckCircle2, CreditCard, Zap, Sparkles, Building2, Mail, Users, CalendarDays, Megaphone, Info, type LucideIcon } from "lucide-react";
 import { HomeButton } from "@/components/dashboard/HomeButton";
 import { ManageBillingButton } from "@/components/dashboard/ManageBillingButton";
 import { CancelSubscriptionButton } from "@/components/dashboard/CancelSubscriptionButton";
@@ -196,6 +196,23 @@ export default async function AbonelikPage({
           </div>
         </CardContent>
       </Card>
+
+      {/* Satın alma rehberi — YALNIZCA web (tarayıcı). Native uygulamada (App Store 3.1.1 / Play ödeme
+          politikası) satın alma yönlendirmesi gösterilmez; şubede satın alma ana işletmeden yapılır. */}
+      {!mobileApp && !isBranch && (
+        <div className="rounded-xl border border-primary/20 bg-primary/5 p-4 space-y-2">
+          <p className="flex items-center gap-2 text-sm font-semibold text-foreground">
+            <Info className="h-4 w-4 text-primary shrink-0" />
+            {t("dashboard.subscriptionPage.howToBuyTitle")}
+          </p>
+          <ul className="list-disc pl-6 space-y-1 text-sm text-muted-foreground">
+            {(t.raw("dashboard.subscriptionPage.howToBuyItems") as string[]).map((item) => (
+              <li key={item}>{item}</li>
+            ))}
+          </ul>
+          <p className="text-xs text-muted-foreground">{t("dashboard.subscriptionPage.howToBuyNote")}</p>
+        </div>
+      )}
 
       {isBranch ? null : mobileApp ? (
         <div className="space-y-2">

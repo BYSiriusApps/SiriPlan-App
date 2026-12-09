@@ -1634,7 +1634,8 @@
       "buyError": "No se pudo abrir la página de pago. Inténtelo de nuevo.",
       "buySuccess": "Pago recibido. Su saldo se actualizará en breve.",
       "buyCanceled": "Pago cancelado.",
-      "manageLink": "Comprar paquetes adicionales / detalles"
+      "manageLink": "Comprar paquetes adicionales / detalles",
+      "manageLinkMobile": "Detalles"
     },
     "menuLabel": "Menú",
     "calendarHourColumn": "HORA",
@@ -1680,6 +1681,12 @@
       "pushNotifBody": "Recibe nuevas reservas y solicitudes en tu teléfono incluso cuando la app esté cerrada: marca la casilla y permite las notificaciones. Se habilita por dispositivo. Los propietarios y administradores reciben todas las notificaciones; el personal solo recibe las que tienen asignadas.",
       "staffPermissionsTitle": "Permisos del personal",
       "staffPermissionsBody": "Aquí defines qué puede ver y hacer cada miembro del personal en el panel (números de teléfono de clientes, informes, cancelación de citas, etc.). Al enviar una invitación también eliges un rol (Personal / Manager) y ajustes finos. El personal puede ver sus propios permisos en la página 'Mi cuenta', pero no puede modificarlos.",
+      "servicesTitle": "Añade tus servicios",
+      "servicesBody": "Para que los clientes reserven online necesitas al menos un servicio. En el menú izquierdo ve a Servicios → '+ Nuevo servicio' e introduce nombre, duración y precio; en tu enlace de reservas los clientes eligen de esta lista.",
+      "servicesBtn": "Abrir Servicios",
+      "billingTitle": "Suscripción, planes y paquetes adicionales",
+      "billingBody": "Iniciar o mejorar un plan, los paquetes adicionales de mensajes de WhatsApp y los complementos Asistente IA / Sucursal adicional se compran en nuestra web: inicia sesión en siriplan.com desde el navegador del ordenador o del móvil y abre la página Suscripción. El pago se procesa de forma segura con Stripe; en la app móvil no hay compras.",
+      "billingBtn": "Abrir Suscripción",
       "doneTitle": "¡Todo listo!",
       "doneBody": "Presiona el botón Guardar (fijo en la parte inferior de la página) a medida que completes cada sección; tus datos solo se guardan cuando haces clic en Guardar. Para la gestión de inventario, el calendario, la personalización del panel y todo lo demás, consulta la Guía del usuario. Puedes reiniciar este tour en cualquier momento desde 'Reiniciar el tour de configuración' en la sección de Configuración.",
       "openGuideBtn": "Abrir la Guía del usuario",
@@ -1752,6 +1759,14 @@
       "unlimited": "Ilimitado",
       "contactSupport": "Contactar a soporte",
       "appStoreNote": "El plan de tu cuenta y los límites de uso se muestran arriba.",
+      "howToBuyTitle": "¿Cómo se realizan las compras?",
+      "howToBuyItems": [
+        "Iniciar / mejorar un plan: los botones de plan de esta página.",
+        "Paquete adicional de mensajes de WhatsApp: la tarjeta \"Cupo de mensajes de WhatsApp\" de abajo.",
+        "Asistente IA / Sucursal adicional: la sección \"Complementos\" de abajo (suscripciones de pago).",
+        "Cambiar tarjeta y facturas: el botón \"Gestionar facturación y método de pago\"."
+      ],
+      "howToBuyNote": "Todas las compras se hacen en esta página web (siriplan.com en el navegador del ordenador o del móvil). El pago se procesa de forma segura con Stripe; en la app móvil no hay compras.",
       "compareAndStart": "Comparar planes y comenzar suscripción",
       "upgradeToPro": "Actualizar a Pro",
       "changeToPlan": "Cambiar al plan {plan}",
@@ -2538,9 +2553,10 @@
           "paragraphs": [
             "Planes: los planes Mini Lite, Mini, Starter, Pro y Business son fijos y transparentes. Sin solicitudes de cotizaciones ni esperas de agentes. Cada cuenta comienza con una prueba gratuita de 14 días.",
             "Detalles del plan: consulta tu plan actual, límites e historial de facturación en Configuración → Suscripción.",
-            "Tu suscripción está vinculada a SiriPlan y se gestiona independientemente de las tiendas de aplicaciones. Para preguntas sobre actualizaciones o facturación, contacta a soporte: info@bysirius.com · WhatsApp +90 535 503 26 34.",
+            "Compras: iniciar/mejorar un plan, los paquetes adicionales de mensajes de WhatsApp y los complementos Asistente IA / Sucursal adicional solo se compran en nuestra web — inicia sesión en siriplan.com desde el navegador del ordenador o del móvil y abre Ajustes → Suscripción. El pago se procesa de forma segura con Stripe; en la app móvil no hay compras. Consultas: info@bysirius.com · WhatsApp +90 535 503 26 34.",
             "Diferencias de planes: Mini Lite — 1 empleado, 150 citas y 300 mensajes de WhatsApp al mes, enlace de reservas, mensajes automáticos (confirmación/recordatorio/cancelación); no se guardan fichas de clientes ni historial de citas (los datos se eliminan automáticamente al completar la cita), sin informes/inventario/paquetes. Mini — 1 empleado, 200 citas y 400 mensajes de WhatsApp al mes, enlace de reserva, registros de clientes, inventario/código de barras, paquetes, ingresos-gastos e IVA, exportación CSV. Starter — 1 sucursal, 8 empleados, citas ilimitadas, enlace de reserva, inventario/código de barras, paquetes, lista de espera, ingresos-gastos e IVA, 500 mensajes de WhatsApp al mes incluidos (confirmaciones + recordatorios), tarjeta de fidelidad, 1 campaña al mes, exportación CSV. Pro — personal ilimitado, 1.500 mensajes de WhatsApp al mes incluidos, asistente de voz, modo sitio web, reportes PDF, campañas, puntuación de clientes y Empleado de la Semana. Business — hasta 5 sucursales, 3.000 mensajes de WhatsApp al mes incluidos, todas las funciones de Pro, asistente de IA para WhatsApp/IG e integraciones personalizadas. El cupo de mensajes de citas de WhatsApp se renueva cada mes en el aniversario del inicio de su suscripción; cuando se agota, puede comprar un paquete de mensajes adicional en Configuración → Suscripción. Los mensajes de campaña de WhatsApp son independientes de esta cuota y se envían desde la cuenta de WhatsApp Business del propio negocio."
-          ]
+          ],
+          "mobileNote": "Su suscripción está vinculada a su cuenta de SiriPlan y es independiente de las tiendas de aplicaciones. Para cualquier consulta, contacte con nuestro equipo de soporte: info@bysirius.com · WhatsApp +90 535 503 26 34."
         },
         "sadakat": {
           "title": "17. CRM y puntos de fidelidad",
@@ -2619,7 +2635,8 @@
             },
             {
               "q": "¿Por qué no hay pago / actualización en la aplicación del teléfono?",
-              "a": "Las suscripciones se gestionan en la web, independientemente de las tiendas de aplicaciones. Contacta a siriplan.com o info@bysirius.com para cambios de plan."
+              "a": "Las suscripciones se gestionan en la web, independientemente de las tiendas de aplicaciones. Contacta a siriplan.com o info@bysirius.com para cambios de plan.",
+              "webOnly": true
             },
             {
               "q": "¿Tengo que enviar los mensajes de citas yo mismo?",
@@ -2768,7 +2785,8 @@
             },
             {
               "label": "Suscripción:",
-              "desc": "La aplicación móvil no tiene pantalla de compra; los cambios de plan se realizan en el sitio web o a través de soporte."
+              "desc": "La aplicación móvil no tiene pantalla de compra; los cambios de plan se realizan en el sitio web o a través de soporte.",
+              "webOnly": true
             }
           ]
         }

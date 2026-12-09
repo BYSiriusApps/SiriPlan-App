@@ -2,7 +2,7 @@ import { after } from "next/server";
 import { sendInternalTemplate } from "@/lib/wa-templates/internal-send";
 import { WA_INTERNAL_TEMPLATES, type WaInternalPurpose } from "@/lib/wa-templates/internal-registry";
 
-type OnboardingPurpose = Extract<WaInternalPurpose, "hosgeldin" | "deneme_2gun" | "deneme_bitti">;
+type OnboardingPurpose = Extract<WaInternalPurpose, "hosgeldin" | "deneme_2gun" | "deneme_bitti" | "odeme_basarisiz">;
 
 /** Kullanıcının dilinde onaylı şablon var mı? (yoksa Türkçe mesaj yabancıya gitmesin) */
 function hasTemplateFor(purpose: OnboardingPurpose, locale: string): boolean {

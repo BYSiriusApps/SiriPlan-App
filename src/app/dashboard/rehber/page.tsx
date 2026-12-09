@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { HomeButton } from "@/components/dashboard/HomeButton";
 import { InstallPwaCard } from "@/components/dashboard/InstallPwaCard";
 import { useTranslations } from "next-intl";
+import { useIsMobileApp } from "@/lib/use-mobile-app";
 import {
   HelpCircle,
   PlayCircle,
@@ -43,6 +44,8 @@ export default function RehberPage() {
   const [activeTab, setActiveTab] = useState<string>("baslangic");
   const [isFullscreenSunum, setIsFullscreenSunum] = useState<boolean>(false);
   const [isMobile, setIsMobile] = useState<boolean>(false);
+  // Native uygulama (App Store / Play Store): satın alma yönlendiren rehber metinleri gizlenir.
+  const nativeApp = useIsMobileApp();
 
   // Kopyalama ve Sağ Tık Engelleme Koruması
   useEffect(() => {
@@ -101,7 +104,8 @@ export default function RehberPage() {
     items?: { label: string; desc: string }[];
     blocks?: { heading: string; text: string }[];
     paragraphs?: string[];
-    faqs?: { q: string; a: string }[];
+    mobileNote?: string;
+    faqs?: { q: string; a: string; webOnly?: boolean }[];
     subtitle?: string;
     fullscreenBtn?: string;
     fullscreenTitle?: string;
@@ -320,7 +324,12 @@ export default function RehberPage() {
                 <div className="space-y-4">
                   <h2 className="text-xl font-bold text-foreground">{sections.abonelik.title}</h2>
                   <div className="space-y-3 text-sm text-muted-foreground">
-                    {(sections.abonelik.paragraphs as string[]).map((p) => (
+                    {/* Native: plan yükseltme/ek paket satın alma yönlendirmesi içeren paragraflar (2, 3) yerine
+                        nötr not — App Store 3.1.1 / Play ödeme politikası. Web metni aynen korunur. */}
+                    {(nativeApp
+                      ? [...(sections.abonelik.paragraphs as string[]).slice(0, 2), sections.abonelik.mobileNote ?? ""].filter(Boolean)
+                      : (sections.abonelik.paragraphs as string[])
+                    ).map((p) => (
                       <p key={p}>{p}</p>
                     ))}
                   </div>
@@ -378,7 +387,9 @@ export default function RehberPage() {
                 <div className="space-y-4">
                   <h2 className="text-xl font-bold text-foreground">{sections.sss.title}</h2>
                   <div className="space-y-4 text-sm">
-                    {(sections.sss.faqs as { q: string; a: string }[]).map((faq) => (
+                    {(sections.sss.faqs as { q: string; a: string; webOnly?: boolean }[])
+                      .filter((faq) => !(nativeApp && faq.webOnly))
+                      .map((faq) => (
                       <div key={faq.q}>
                         <h4 className="font-semibold text-foreground">{faq.q}</h4>
                         <p className="text-muted-foreground mt-1">{faq.a}</p>
@@ -394,7 +405,9 @@ export default function RehberPage() {
                   <h2 className="text-xl font-bold text-foreground">{sections[activeTab].title}</h2>
                   <p className="text-muted-foreground leading-relaxed">{sections[activeTab].intro}</p>
                   <ul className="space-y-3 list-disc pl-5 text-sm text-muted-foreground">
-                    {(sections[activeTab].items as { label: string; desc: string }[]).map((item) => (
+                    {(sections[activeTab].items as { label: string; desc: string; webOnly?: boolean }[])
+                      .filter((item) => !(nativeApp && item.webOnly))
+                      .map((item) => (
                       <li key={item.label}>
                         <b>{item.label}</b>{" "}
                         {item.desc}

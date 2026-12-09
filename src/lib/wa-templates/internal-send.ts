@@ -70,7 +70,8 @@ export async function sendInternalTemplate(
     purpose === "deneme_bitti" ||
     purpose === "wa_kota_uyari" ||
     purpose === "wa_kota_doldu" ||
-    purpose === "wa_paket_bitti";
+    purpose === "wa_paket_bitti" ||
+    purpose === "odeme_basarisiz";
   const deEsLive = isOnboarding || process.env.WA_TEMPLATES_DE_ES === "1";
   if (deEsLive && locale === "de" && def.metaNameDe) {
     if (await attempt(def.metaNameDe, "de")) return true;

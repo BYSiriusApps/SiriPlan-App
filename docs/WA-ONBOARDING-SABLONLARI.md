@@ -116,3 +116,31 @@ Metin kaynağı: `scripts/_tmp/submit_onboarding_i18n.mjs`, `scripts/_tmp/submit
 Davranış: dil seçimi organizasyon `locale` alanından; dilinde şablon yoksa Türkçe şablon yabancıya GİTMEZ
 (onboarding: mesaj atlanır; kota: eski Telegram/serbest metin/push yolu). de/es için `WA_TEMPLATES_DE_ES`
 bayrağı bu 6 şablonda gerekmez.
+
+---
+
+# Abonelik ödemesi alınamadı (işletme sahibine) — 9 Ara 2026
+
+Hat: SiriPlan utility numarası (WABA `1295808672630869`). Kategori UTILITY, 6 dil (tr + `_en/_ru/_ar/_de/_es`).
+Gövde parametresi: `{{1}}` işletme adı. Kod: `internal-registry.ts` (`odeme_basarisiz`), tetikleyici
+`api/webhooks/stripe` → `invoice.payment_failed` (yalnızca durum ilk kez `past_due`ya geçtiğinde, ilk abonelik
+açılışındaki fatura hariç). Metin kaynağı: `scripts/_tmp/submit_payment_failed.mjs`.
+
+Uygulama dışı iletişim (WhatsApp) olduğu için siriplan.com linki içerir — mağaza kuralları yalnızca uygulama İÇİ
+satın alma yönlendirmesini kısıtlar.
+
+## siriplan_odeme_basarisiz_v1
+
+```
+Merhaba,
+
+"{{1}}" için SiriPlan abonelik ödemeniz alınamadı ⚠️
+
+Ödeme bilgilerinizi güncellediğinizde aboneliğiniz kaldığı yerden devam eder; verileriniz, müşterileriniz ve randevularınız silinmez. Ödeme tamamlanana kadar panelde yeni kayıt ve düzenleme yapılamaz.
+
+💳 Ödeme bilgilerini güncelle: siriplan.com/dashboard/abonelik
+
+Yardım için +90 535 503 26 34 numaralı WhatsApp hattından bize yazabilirsiniz.
+
+SiriPlan Ekibi
+```

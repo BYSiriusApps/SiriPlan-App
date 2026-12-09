@@ -4,6 +4,7 @@ import { applyPlanToOrg, planFromPriceId } from "@/lib/stripe/apply-plan";
 import { recordWaCycleAnchor } from "@/lib/wa-quota";
 import { addonFromSubscription, syncAddonSubscription } from "@/lib/stripe/addons";
 import { syncBranchesFromParent } from "@/lib/branches";
+import { sendOnboardingWaAfter } from "@/lib/wa-templates/onboarding-send";
 
 export const dynamic = "force-dynamic";
 import { createAdminClient } from "@/lib/supabase/server";
@@ -267,7 +268,7 @@ export async function POST(req: NextRequest) {
       const invoice = event.data.object as Stripe.Invoice;
       const { data: org } = await supabase
         .from("organizations")
-        .select("id")
+        .select("id, name, phone, locale, subscription_status")
         .eq("stripe_customer_id", invoice.customer as string)
         .single();
       if (org) {
@@ -275,6 +276,13 @@ export async function POST(req: NextRequest) {
           subscription_status: "past_due",
         }).eq("id", org.id);
         await writeAuditLog(org.id, "payment.failed", { invoice: invoice.id, event: event.id });
+        // İşletme sahibine WhatsApp "ödeme alınamadı" (yalnızca durum İLK kez past_due'ya geçtiğinde —
+        // Stripe aynı fatura için birkaç kez yeniden dener / webhook'u tekrarlar, mesaj bir kez gider).
+        // İlk abonelik açılışındaki (checkout) başarısız fatura hariç: o an kullanıcı zaten ödeme ekranında.
+        // Asla fırlatmaz; şablon onaysız / telefon yok ise sessizce atlanır. Uygulama dışı iletişim.
+        if (org.subscription_status !== "past_due" && invoice.billing_reason !== "subscription_create") {
+          sendOnboardingWaAfter(org.phone, "odeme_basarisiz", { business_name: org.name }, org.locale);
+        }
       }
       break;
     }
