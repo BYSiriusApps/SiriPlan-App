@@ -30,7 +30,7 @@ Merhaba,
 
 Kesintisiz devam etmek için size uygun planı seçmeniz yeterli. Verileriniz, müşterileriniz ve randevularınız silinmez.
 
-💳 Plan seç: siriplan.com/auth/plan-sec
+💳 Plan seç: siriplan.com/plan-sec
 🎬 Özellikler: siriplan.com/sunum.html
 📘 Kullanım kılavuzu: siriplan.com/dashboard/rehber
 
@@ -46,7 +46,7 @@ Merhaba,
 
 "{{1}}" için ücretsiz deneme süreniz bugün sona erdi. Verileriniz güvende; planınızı seçtiğiniz anda kaldığınız yerden devam edersiniz.
 
-💳 Plan seç: siriplan.com/auth/plan-sec
+💳 Plan seç: siriplan.com/plan-sec
 
 Yardım için +90 535 503 26 34 numaralı WhatsApp hattından bize yazabilirsiniz.
 
@@ -73,7 +73,7 @@ Merhaba,
 
 Hak dolunca; yenilenme tarihine ya da ek mesaj paketi alana kadar müşterilerinize otomatik onay/hatırlatma mesajı gönderilmez. Randevularınız normal şekilde kaydedilmeye devam eder.
 
-💳 Ek paket al / planı yükselt: siriplan.com/dashboard/abonelik
+💳 Ek paket al / planı yükselt: siriplan.com/abonelik
 
 SiriPlan Ekibi
 ```
@@ -87,7 +87,7 @@ Merhaba,
 
 Yenilenme tarihine ya da ek mesaj paketi alana kadar müşterilerinize otomatik onay/hatırlatma mesajı gönderilmeyecek. Randevu kaydı ve düzenleme normal şekilde devam eder.
 
-💳 Ek paket al / planı yükselt: siriplan.com/dashboard/abonelik
+💳 Ek paket al / planı yükselt: siriplan.com/abonelik
 
 SiriPlan Ekibi
 ```
@@ -101,7 +101,7 @@ Merhaba,
 
 Yeni paket alana ya da hakkınız yenilenene kadar müşterilerinize otomatik onay/hatırlatma mesajı gönderilmeyecek; randevularınız normal şekilde devam eder.
 
-💳 Yeni paket al: siriplan.com/dashboard/abonelik
+💳 Yeni paket al: siriplan.com/abonelik
 
 SiriPlan Ekibi
 ```
@@ -138,9 +138,13 @@ Merhaba,
 
 Ödeme bilgilerinizi güncellediğinizde aboneliğiniz kaldığı yerden devam eder; verileriniz, müşterileriniz ve randevularınız silinmez. Ödeme tamamlanana kadar panelde yeni kayıt ve düzenleme yapılamaz.
 
-💳 Ödeme bilgilerini güncelle: siriplan.com/dashboard/abonelik
+💳 Ödeme bilgilerini güncelle: siriplan.com/abonelik
 
 Yardım için +90 535 503 26 34 numaralı WhatsApp hattından bize yazabilirsiniz.
 
 SiriPlan Ekibi
 ```
+
+## Satın alma linkleri (10 Ara 2026)
+
+Şablonlardaki satın alma linkleri kısa adreslerdir: `siriplan.com/plan-sec` → `/auth/plan-sec?sp_app=0`, `siriplan.com/abonelik` → `/dashboard/abonelik?sp_app=0` (next.config.ts redirects). `sp_app=0`, Android uygulamasını açmış kullanıcının Chrome'una bulaşan uygulama çerezini temizler; yoksa link web yerine uygulama kilidine takılıp panele düşüyordu. Gerçek uygulamanın içinde (TWA referer / iOS UA) parametre yok sayılır. Hedef değişirse yalnızca next.config.ts güncellenir, şablonları Meta'ya yeniden onaya göndermek gerekmez.
