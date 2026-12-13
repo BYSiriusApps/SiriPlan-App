@@ -848,6 +848,10 @@ Kod canlıda (PR #191 + #196), ama aşağıdakiler **henüz uçtan uca test edil
 
 - [ ] **Canlı doğrulama (#249):** bir giriş/kayıt sonrası `access_logs`'a satır düşüyor mu; ilk mesafeli satış onayı `legal_records`'a kopyalanıyor mu bak.
 - [ ] **Avukat teyidi:** 5651 yer sağlayıcı yükümlülüğü UK Ltd için geçerli mi; VERBİS kaydı + TR temsilci gerekli mi (bkz. SAKLAMA-IMHA-POLITIKASI.md "açık sorular").
+  + Kampanya mesajları salon numarasından teknik olarak SiriPlan üzerinden gittiği için SiriPlan ETK anlamında "aracı hizmet sağlayıcı" mı (İYS kontrolü yükümlülüğü)?
+- **Saklama ayrımı (karar 13 Ara):** salon sahibi hesap/ödeme/onay/giriş kayıtları 5651 sonucundan bağımsız SAKLANIR (SiriPlan veri sorumlusu). Salonun müşteri/randevu verisi için saklama zorunluluğu YOK (salon veri sorumlusu, SiriPlan veri işleyen); Mini Lite silmesi uygun. Ayrıntı: docs/legal/SAKLAMA-IMHA-POLITIKASI.md.
+- [ ] **Mini Lite koşullarına cümle** (avukat teyidiyle, 6 dil): "Randevu kayıtları tutulmaz; vergi/muhasebe kayıtlarınızı ayrıca tutmak sizin sorumluluğunuzdadır."
+- [ ] **Hesap silmede kampanya izin kayıtlarının dışa aktarımı:** silme onay ekranında salona hatırlatma + `customer_consents` CSV indirme (salonun ETK 3 yıl yükümlülüğü için).
 - [ ] **PR #250 (WA dile özel kısa linkler, `sp_lang`):** `docs/PERIYODIK-TEST.md` çakışması var → main'i branch'e alıp 13 Ara satırlarını koruyarak çöz, merge et. Öneri: tamamla (Türkiye IP'li, çerezi olmayan yabancı dilli salon sahibi şu an ödeme/abonelik sayfasını Türkçe görüyor).
 - [ ] **#250 canlıya çıktıktan sonra:** `/ru/subscription`, `/en/choose-plan`, `/ar/guide` vb. canlıda dene → ertesi gün (13 Ara'da 36 şablon zaten düzenlendi, Meta günde 1 düzenleme) `scripts/_tmp/update_lang_links.mjs` (önce `--dry`) ile TR dışı 35 şablonu güncelle, hepsinin APPROVED olduğunu kontrol et. Script gitignored `_tmp`'de; kaybolursa: gövdedeki link `/{dil}/guide|features|choose-plan|subscription|download` olacak.
 - [ ] **Test teyidi:** 13 Ara es/ru/en randevu akışı mesajları sahip (5553287509) ve personel (5355032634) telefonuna geldi mi — kullanıcı teyidi.
