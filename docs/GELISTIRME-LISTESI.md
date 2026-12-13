@@ -841,3 +841,14 @@ Kod canlıda (PR #191 + #196), ama aşağıdakiler **henüz uçtan uca test edil
 
 - [ ] `stripe` 23.x tipleri API sürümü `2026-10-28/11-18.endive`'i bekliyor; kod `2026-08-26.dahlia`'ya sabit. `tsc` 7 hata veriyor (`lib/stripe/config.ts` apiVersion; `payment_method_types` → addon/checkout/sms-pack/wa-pack; `billing_cycle_anchor`/`payment_behavior` → change-plan + preview). `ignoreBuildErrors` açık olduğu için derleme/çalışma etkilenmiyor (başlık dahlia kalıyor, davranış aynı).
   Düzeltme = API sürümünü yükseltmek (ödeme/plan değişimi/proration davranışı riski): AYRI oturumda, Stripe changelog okunup test-mode ile yapılmalı. Ödeme akışlarına bu yüzden dokunulmadı.
+
+## 22. Kalan işler — mağaza uyumu / WA satın alma linkleri oturumu (13 Ara 2026)
+
+Yapılanlar: PR #246 (native ödeme yüzeyleri kapatıldı, web satın alma rehberi, ödeme alınamadı WA, tur adımları), #247 (WA satın alma linkleri siriplan.com/plan-sec ve /abonelik; 36 şablon 6 dilde APPROVED), #248 (periyodik test kaydı).
+
+- [ ] **Periyodik testin randevu akışı turu:** demo org + test numaraları (sahip 5553287509, personel 5355032634) ile karışık dillerde onay / hatırlatma / yeni saat önerisi / iptal; test randevularını temizle, sonucu docs/PERIYODIK-TEST.md'ye yaz. 13 Ara'da yalnız şablon turu yapıldı.
+- [ ] **Giriş sonrası hedefe dönüş:** oturumu kapalı kullanıcı WA linkine (/abonelik, /plan-sec) tıklayınca girişten sonra /dashboard'a düşüyor, hedef sayfaya değil. Giriş akışına güvenli (yalnız iç yol, open-redirect korumalı) bir next parametresi gerekir — auth kodu, ayrı onayla yapılmalı.
+- [ ] **Ödeme alınamadı uçtan uca testi:** Stripe test-mode'da invoice.payment_failed ile webhook → past_due → WA mesajı zinciri doğrulanmadı (demo/inceleme hesabı kilitlenmesin diye). Mesajın kendisi test numarasına gönderilip doğrulandı. Yalnız ilk past_due geçişinde ve subscription_create dışında gider.
+- [ ] **PR #250 (fix/wa-link-dil, başka oturum):** dile özel kısa linkler — #247'deki /plan-sec ve /abonelik yönlendirmelerinin üzerine çalışıyor; merge öncesi gözden geçir, sp_app=0 + gerçek uygulama korumasını (proxy.ts) bozmadığını test et.
+- [ ] **Bir sonraki periyodik test:** ~15-16 Ara 2026 (bulut cron /api/cron/test-mesajlari ayrıca 3 günde bir çalışıyor).
+- [ ] **Küçük not:** proxy.ts MOBILE_APP_LEGAL_RE yalnız tr/en/ru/ar önekli yasal sayfaları kabul ediyor; de/es yok (native'de /de/kvkk gibi yollar panele yönlenir). Güvenlik kritik dosya — ayrı onayla.
