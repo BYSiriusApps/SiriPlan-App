@@ -91,6 +91,23 @@ const nextConfig: NextConfig = {
         permanent: true,
       },
       {
+        // WhatsApp/e-posta bildirimlerindeki satın alma linkleri (deneme bitiyor,
+        // ödeme alınamadı, mesaj kotası). `sp_app=0`: Android'de uygulamayı bir
+        // kez açmış kullanıcının Chrome'una bulaşan `sp_app=1` çerezini temizler
+        // (yoksa /auth/plan-sec native kilidine takılıp panele atılıyordu);
+        // gerçek uygulamanın içinde proxy.ts bunu yok sayar. Şablonlar bu kısa
+        // adresleri kullanır ki hedef değişirse Meta'ya yeniden onay gerekmesin.
+        // Geçici (307): hedef ileride değişebilir.
+        source: "/plan-sec",
+        destination: "/auth/plan-sec?sp_app=0",
+        permanent: false,
+      },
+      {
+        source: "/abonelik",
+        destination: "/dashboard/abonelik?sp_app=0",
+        permanent: false,
+      },
+      {
         // Paylaşılabilir kısa adres: /sunum → statik müşteri sunumu. Redirect, proxy'den
         // (ve onun nonce'lu CSP'sinden) ÖNCE çalışır; sunum.html satır içi stil/script
         // kullandığı için proxy üzerinden sunulmamalı. Geçici (307): adres ileride değişebilir.

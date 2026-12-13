@@ -286,7 +286,16 @@ export async function proxy(request: NextRequest) {
     const url = request.nextUrl.clone();
     url.searchParams.delete(MOBILE_APP_PARAM);
     const entryResponse = NextResponse.redirect(url);
-    if (entryParam === "1") {
+    // Kaçış kapısı (`sp_app=0`) GERÇEK uygulamanın içinde işe yaramamalı:
+    // WhatsApp'taki satın alma linkleri (/plan-sec, /abonelik → next.config.ts)
+    // bu parametreyi taşır; link Android'de uygulama bağlantısıyla TWA'nın
+    // içinde açılırsa (Referer: android-app://) ya da iOS sarmalayıcısında
+    // (UA işaretçisi) açılırsa çerezi silmek uygulamayı web moduna düşürüp
+    // ödeme yüzeylerini mağaza uygulamasında gösterirdi. Bu durumda native
+    // kalır (çerez yeniden yazılır) — kilit yalnızca daralır.
+    const realApp =
+      isMobileAppUserAgent(request.headers.get("user-agent")) || isAndroidTwaReferer(request);
+    if (entryParam === "1" || realApp) {
       entryResponse.cookies.set(MOBILE_APP_COOKIE, "1", {
         maxAge: 60 * 60 * 24 * 365,
         path: "/",
