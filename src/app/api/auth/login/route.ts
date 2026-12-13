@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { isSupportedLanguage } from "@/lib/languages";
 import { limitByIp, hit, tooManyRequests } from "@/lib/rate-limit";
+import { logAccess } from "@/lib/access-log";
 
 // Kimlik doğrulama hatalarında TEK ve genel mesaj kullanılır. "Bu telefona bağlı
 // hesap yok" gibi ayrıştırıcı mesajlar, saldırganın hangi telefon numarasının /
@@ -131,6 +132,7 @@ export async function POST(req: NextRequest) {
   for (const email of candidates.slice(0, 3)) {
     const { data: signInData, error } = await supabase.auth.signInWithPassword({ email, password });
     if (!error) {
+      await logAccess({ req, event: "login", userId: signInData.user?.id });
       const res = NextResponse.json({ ok: true });
 
       // Kullanıcı daha önce panelden kendi dilini seçmediyse (hesabında henüz
