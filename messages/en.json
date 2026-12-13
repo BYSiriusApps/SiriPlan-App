@@ -863,7 +863,7 @@
   "privacyPage": {
     "metaDescription": "SiriPlan privacy policy — learn how we process your personal data.",
     "pageTitle": "Privacy Policy",
-    "lastUpdated": "Last updated: October 2026",
+    "lastUpdated": "Last updated: December 2026",
     "translationNote": "This is an English translation for your convenience. In case of any discrepancy, the Turkish original governs.",
     "s1Title": "1. Data Controller",
     "s1P1": "This privacy policy applies to the <strong>SiriPlan</strong> platform operated by <strong>BY Sirius Group Ai and Technology Co Ltd.</strong> (the \"Company\", \"we\", \"us\"). The Company acts as the data controller under Law No. 6698 on the Protection of Personal Data (KVKK).",
@@ -904,6 +904,7 @@
     "s8Title": "7. Account Deletion and Data Retention",
     "s8P1": "As a business owner and individual user, you can request to delete your account and all associated data directly from within the app/web panel via Settings > Delete My Account or by sending a request to privacy@bysirius.com. Your request will be fulfilled promptly in accordance with store policies and data privacy standards.",
     "s8P2": "Your business's contact details and the personal identifiers in your customer records (name, phone, email) are anonymized. Financial records such as appointment and revenue history may be retained in anonymized, aggregate form for the legally required retention period under Turkish Commercial Code.",
+    "s8P3": "Statutory retention: Even after your account is deleted, traffic data for sign-in and sign-up events (IP address, date and time, browser information) is kept for 2 years under Turkish Law No. 5651 and its regulation; distance-sales consent records are kept for 3 years under the Turkish Distance Contracts Regulation; invoice and payment records are kept for the period required by tax and commercial law. These records are held in restricted storage solely for legal obligations and potential disputes, and are deleted automatically when the period ends.",
     "s9Title": "8. Policy Changes",
     "s9P": "Changes to this policy will be announced through the platform. Continuing to use the platform after changes take effect means you accept the updated policy.",
     "s10Title": "9. International Users and Applicable Provisions",

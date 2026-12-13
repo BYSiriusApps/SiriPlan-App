@@ -863,7 +863,7 @@
   "privacyPage": {
     "metaDescription": "SiriPlan-Datenschutzerklärung — erfahren Sie, wie wir Ihre personenbezogenen Daten verarbeiten.",
     "pageTitle": "Datenschutzerklärung",
-    "lastUpdated": "Zuletzt aktualisiert: Oktober 2026",
+    "lastUpdated": "Zuletzt aktualisiert: Dezember 2026",
     "translationNote": "Dies ist eine Übersetzung zu Ihrer Information. Im Falle von Abweichungen gilt das türkische Original.",
     "s1Title": "1. Verantwortlicher",
     "s1P1": "Diese Datenschutzerklärung gilt für die Plattform <strong>SiriPlan</strong>, betrieben von <strong>BY Sirius Group Ai and Technology Co Ltd.</strong> („Unternehmen“, „wir“, „uns“). Das Unternehmen handelt als Verantwortlicher gemäß Gesetz Nr. 6698 über den Schutz personenbezogener Daten (KVKK).",
@@ -904,6 +904,7 @@
     "s8Title": "7. Kontolöschung und Aufbewahrung von Daten",
     "s8P1": "Als Unternehmensinhaber und Einzelnutzer können Sie die Löschung Ihres Kontos und aller zugehörigen Daten direkt in der App / im Webportal unter Einstellungen > Mein Konto löschen oder per Anfrage an privacy@bysirius.com beantragen. Ihre Anfrage wird unverzüglich gemäß den Richtlinien der App-Stores und Datenschutzstandards erfüllt.",
     "s8P2": "Die Kontaktdaten Ihres Unternehmens und die personenbezogenen Identifikatoren in Ihren Kundenkarteien (Name, Telefon, E-Mail) werden anonymisiert. Finanzdaten wie Termin- und Umsatzhistorie können in anonymisierter, aggregierter Form für die gesetzlich vorgeschriebene Aufbewahrungsfrist nach dem türkischen Handelsgesetzbuch aufbewahrt werden.",
+    "s8P3": "Gesetzliche Aufbewahrung: Auch nach der Löschung Ihres Kontos werden Verkehrsdaten zu Anmeldungen und Registrierungen (IP-Adresse, Datum und Uhrzeit, Browserinformationen) gemäß dem türkischen Gesetz Nr. 5651 und der zugehörigen Verordnung 2 Jahre lang gespeichert; Zustimmungsnachweise zum Fernabsatzvertrag werden gemäß der türkischen Verordnung über Fernabsatzverträge 3 Jahre lang aufbewahrt; Rechnungs- und Zahlungsdaten für die steuer- und handelsrechtlich vorgeschriebene Dauer. Diese Daten werden zugriffsbeschränkt ausschließlich zur Erfüllung gesetzlicher Pflichten und für etwaige Streitigkeiten gespeichert und nach Ablauf der Frist automatisch gelöscht.",
     "s9Title": "8. Richtlinienänderungen",
     "s9P": "Änderungen dieser Richtlinie werden über die Plattform bekannt gegeben. Die fortgesetzte Nutzung der Plattform nach Inkrafttreten der Änderungen gilt als Zustimmung zur aktualisierten Richtlinie.",
     "s10Title": "9. Internationale Nutzer und anwendbare Bestimmungen",

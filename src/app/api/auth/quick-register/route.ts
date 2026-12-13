@@ -9,6 +9,7 @@ import { detectBot, BOT_REJECTION_MESSAGE } from "@/lib/bot-guard";
 import { isMobileApp, getMobileAppPlatform } from "@/lib/mobile-app";
 import { sendOnboardingWaAfter } from "@/lib/wa-templates/onboarding-send";
 import { isValidTaxNumber, normalizeTaxNumber, TAX_NUMBER_ERROR } from "@/lib/tax-number";
+import { logAccess } from "@/lib/access-log";
 
 const VALID_BUSINESS_TYPES = new Set([
   "kuafor","berber","guzellik","spa","nail","estetik","makyaj","tattoo","diyetisyen","kas_kirpik","pet_kuafor","diger",
@@ -306,6 +307,9 @@ export async function POST(req: NextRequest) {
 
   // 6. Yeni kullanıcıya hoş geldin WhatsApp'ı (indirme/sunum/kılavuz + kurulum desteği)
   sendOnboardingWaAfter(phone, "hosgeldin", { owner_name: fullName.split(" ")[0], business_name: salonName }, safeLocale);
+
+  // 7. 5651 trafik bilgisi kaydı (hata kaydı engellemez)
+  await logAccess({ req, event: "signup", userId, orgId: org.id });
 
   return NextResponse.json({ success: true });
 }

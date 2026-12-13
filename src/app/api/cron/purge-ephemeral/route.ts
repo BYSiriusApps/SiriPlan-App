@@ -34,9 +34,16 @@ export async function POST(req: NextRequest) {
     console.error("[purge-ephemeral] geçmiş silme atlandı:", histErr.code ?? "unknown");
   }
 
+  // 3) Yasal saklama süresi dolan kayıtlar: access_logs (2 yıl), legal_records (retain_until).
+  const { data: legal, error: legalErr } = await supabase.rpc("purge_legal_retention");
+  if (legalErr) {
+    console.error("[purge-ephemeral] yasal saklama temizliği atlandı:", legalErr.code ?? "unknown");
+  }
+
   return NextResponse.json({
     appointments_deleted: Number(appts ?? 0),
     history_rows_deleted: histErr ? null : Number(history ?? 0),
+    legal_retention_deleted: legalErr ? null : legal,
   });
 }
 
