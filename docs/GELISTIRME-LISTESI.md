@@ -849,6 +849,17 @@ Yapılanlar: PR #246 (native ödeme yüzeyleri kapatıldı, web satın alma rehb
 - [ ] **Periyodik testin randevu akışı turu:** demo org + test numaraları (sahip 5553287509, personel 5355032634) ile karışık dillerde onay / hatırlatma / yeni saat önerisi / iptal; test randevularını temizle, sonucu docs/PERIYODIK-TEST.md'ye yaz. 13 Ara'da yalnız şablon turu yapıldı.
 - [ ] **Giriş sonrası hedefe dönüş:** oturumu kapalı kullanıcı WA linkine (/abonelik, /plan-sec) tıklayınca girişten sonra /dashboard'a düşüyor, hedef sayfaya değil. Giriş akışına güvenli (yalnız iç yol, open-redirect korumalı) bir next parametresi gerekir — auth kodu, ayrı onayla yapılmalı.
 - [ ] **Ödeme alınamadı uçtan uca testi:** Stripe test-mode'da invoice.payment_failed ile webhook → past_due → WA mesajı zinciri doğrulanmadı (demo/inceleme hesabı kilitlenmesin diye). Mesajın kendisi test numarasına gönderilip doğrulandı. Yalnız ilk past_due geçişinde ve subscription_create dışında gider.
-- [ ] **PR #250 (fix/wa-link-dil, başka oturum):** dile özel kısa linkler — #247'deki /plan-sec ve /abonelik yönlendirmelerinin üzerine çalışıyor; merge öncesi gözden geçir, sp_app=0 + gerçek uygulama korumasını (proxy.ts) bozmadığını test et.
+- [x] **PR #250 (fix/wa-link-dil) — 13 Ara'da merge edildi (proxy.ts incelendi: yalnız dil çerezi yazar, yetkiyi gevşetmez):** dile özel kısa linkler — #247'deki /plan-sec ve /abonelik yönlendirmelerinin üzerine çalışıyor; merge öncesi gözden geçir, sp_app=0 + gerçek uygulama korumasını (proxy.ts) bozmadığını test et.
 - [ ] **Bir sonraki periyodik test:** ~15-16 Ara 2026 (bulut cron /api/cron/test-mesajlari ayrıca 3 günde bir çalışıyor).
 - [ ] **Küçük not:** proxy.ts MOBILE_APP_LEGAL_RE yalnız tr/en/ru/ar önekli yasal sayfaları kabul ediyor; de/es yok (native'de /de/kvkk gibi yollar panele yönlenir). Güvenlik kritik dosya — ayrı onayla.
+
+## 23. Kalan işler — Mini Lite / plan geçişleri / güvenlik izleme (13 Ara 2026)
+
+Yapılanlar: PR #223 (Mini Lite), #235 (Mini/Lite'a geçişte fazla personel pasife alınır), #237 (Lite plan kartı çeviri anahtarları), #238 (Mini/Lite sahibi profil kaydı hatası + bildirim kutucuğu), #250 (WA dile özel linkler), #253 (Starter 8 personel sınırı geçişte, onaylı, silmeden).
+
+- [ ] **Meta şablonları:** PR #250 deploy sonrası 35 şablonun linklerini Meta'da güncelle.
+- [ ] **Vercel env teyidi:** STRIPE_PRICE_LITE_MONTHLY/ANNUAL ve STRIPE_PRICE_MINI_MONTHLY/ANNUAL Production'da tanımlı mı (yerel .env.local + Stripe doğrulandı, Vercel okunamadı). Eski ₺399 Mini aboneleri varsa STRIPE_PRICE_MINI_LEGACY_MONTHLY/ANNUAL ekle.
+- [ ] **Avukat teyidi:** Mini Lite yasal metni ve müşteri rıza kaydının atlanması (KVKK).
+- [ ] **Mini Lite canlı doğrulamaları:** saatlik pg_cron işinin varlığı; 30 günlük geçiş süresi dolunca purge_expired_retention_history (Kalkedon SAğlık için data_retention_until = 5 Oca 2027). Kalkedon'da geçiş öncesi kayıt görünmüyor (geriye dönük doğrulanamadı).
+- [ ] **Güvenlik / izleme otomasyonu (öneri, henüz kurulmadı):** her PR'da isolation CI işi (şu an skipping), RLS/migration kapsam betiği, select("*") lint kuralı, gitleaks; haftalık anon erişim taraması + canlı duman testi; aylık /security-review; Vercel/Supabase log uyarıları; purge-ephemeral cron günlük doğrulaması.
+- [ ] **Stripe gerçek akış testi:** Pro→Starter/Mini/Lite geçişleri test-mode'da uçtan uca (checkout/portal/webhook); .env.local canlı anahtar içerir.
