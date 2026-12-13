@@ -4215,7 +4215,7 @@
       "confirm_and_pay": "Onayla ve {amount} öde",
       "lite_warning": "Mini Lite'a geçince müşteri kaydı ve randevu geçmişi tutulmaz. Mevcut geçmişinizi 30 gün boyunca dışa aktarabilirsiniz; sonrasında kalıcı olarak silinir. Bu işlem geri alınamaz.",
       "lite_ack": "Verilerimin 30 gün sonra kalıcı olarak silineceğini anladım ve kabul ediyorum.",
-      "staff_deactivate_warning": "Bu plan 1 aktif personel içindir; şu an {count} aktif personeliniz var. Geçişte yalnızca işletme sahibinin personel kaydı aktif kalır, diğerleri pasife alınır. Personel kayıtları, randevular ve geçmiş SİLİNMEZ; planı yükselttiğinizde personeli yeniden etkinleştirebilirsiniz.",
+      "staff_deactivate_warning": "Bu plan en fazla {limit} aktif personel içindir; şu an {count} aktif personeliniz var. Geçişte işletme sahibinin personel kaydı ve en eski kayıtlar (toplam {limit}) aktif kalır, diğerleri pasife alınır. Personel kayıtları, randevular ve geçmiş SİLİNMEZ; planı yükselttiğinizde personeli yeniden etkinleştirebilirsiniz.",
       "staff_deactivate_ack": "Fazla personelin pasife alınmasını anladım ve kabul ediyorum.",
       "lite_upgrade_info": "Mini Lite'tan geçerken eski randevu geçmişi yoktur; kayıt tutma geçiş anından itibaren başlar."
     },
@@ -4296,7 +4296,7 @@
       "plan_business_f2": "AI asistanı (WA/IG auto-reply)",
       "plan_business_f3": "Öncelikli destek",
       "plan_business_f4": "Özel entegrasyonlar",
-      "staff_deactivate_confirm": "Mini / Mini Lite planı 1 aktif personel içindir; şu an {count} aktif personeliniz var. Devam ederseniz yalnızca işletme sahibinin personel kaydı aktif kalır, diğer personel pasife alınır (silinmez; planı yükselttiğinizde yeniden etkinleştirebilirsiniz). Devam edilsin mi?",
+      "staff_deactivate_confirm": "Bu plan en fazla {limit} aktif personel içindir; şu an {count} aktif personeliniz var. Devam ederseniz işletme sahibinin personel kaydı ve en eski kayıtlar (toplam {limit}) aktif kalır, diğer personel pasife alınır (silinmez; planı yükselttiğinizde yeniden etkinleştirebilirsiniz). Devam edilsin mi?",
       "lite_confirm": "Mini Lite'ta müşteri kaydı tutulmaz; randevu tamamlanınca veya iptal edilince veriler otomatik ve kalıcı olarak silinir. Devam etmek istiyor musunuz?"
     },
     "pwaKart": {

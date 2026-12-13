@@ -6,7 +6,7 @@ import { getStripe, PLANS, type PlanKey } from "@/lib/stripe/config";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { isMobileApp } from "@/lib/mobile-app";
 import { getPricingCurrencyFromHeaders } from "@/lib/pricing";
-import { activeStaffBlockingPlan, staffBlockingMessage } from "@/lib/stripe/plan-guard";
+import { activeStaffBlockingPlan, staffBlockingMessage, staffLimitForPlan } from "@/lib/stripe/plan-guard";
 import { isEphemeralPlan } from "@/lib/data-retention";
 import { isBranchOrg } from "@/lib/branches";
 import { CONSENT_VERSION } from "@/lib/legal/seller";
@@ -92,6 +92,7 @@ export async function POST(req: NextRequest) {
   if (!member) return NextResponse.json({ error: "No organization" }, { status: 404 });
 
   type OrgJoin = {
+    plan?: string | null;
     stripe_customer_id?: string;
     name: string;
     email?: string;
@@ -127,10 +128,10 @@ export async function POST(req: NextRequest) {
 
   // Mini / Mini Lite'a geçerken aktif personel sayısı planın sınırını aşıyorsa: satın alma ENGELLENMEZ;
   // fazla personel ödeme tamamlanınca pasife alınır (silinmez). Kullanıcıdan önce açık onay istenir.
-  const blockingStaff = await activeStaffBlockingPlan(member.org_id, plan);
+  const blockingStaff = await activeStaffBlockingPlan(member.org_id, plan, org.plan);
   if (blockingStaff !== null && acknowledge_staff_deactivation !== true) {
     return NextResponse.json(
-      { error: staffBlockingMessage(blockingStaff), code: "STAFF_DEACTIVATION_ACK_REQUIRED", activeStaffCount: blockingStaff },
+      { error: staffBlockingMessage(blockingStaff, plan), code: "STAFF_DEACTIVATION_ACK_REQUIRED", activeStaffCount: blockingStaff, staffLimit: staffLimitForPlan(plan) },
       { status: 409 }
     );
   }
