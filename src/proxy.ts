@@ -10,6 +10,9 @@ import { routing } from "./i18n/routing";
 import { LOCALES, isLocale, resolveLocale, isKnownCrawler } from "./lib/i18n/resolve-locale";
 import type { User } from "@supabase/supabase-js";
 
+/** Bildirim linklerinin sayfa dilini taşıyan sorgu parametresi (bkz. next.config.ts redirects). */
+const LANG_PARAM = "sp_lang";
+
 // Routes that require at minimum "manager" role
 const MANAGER_ROUTES = [
   "/dashboard/ayarlar",
@@ -282,10 +285,33 @@ export async function proxy(request: NextRequest) {
   // taşıdığı için tüm ağaç doğru kararı verir. Yalnızca GET/HEAD: yazma
   // isteğini yönlendirmek gövdeyi düşürürdü.
   const entryParam = request.nextUrl.searchParams.get(MOBILE_APP_PARAM);
+  // `?sp_lang=xx`: WhatsApp bildirimlerindeki dile özel kısa linkler
+  // (next.config.ts → /es/subscription vb.) sayfanın mesaj dilinde açılması için
+  // NEXT_LOCALE çerezini yazar. Yalnızca dil seçer; hiçbir yetki/kilit kararını
+  // etkilemez. Geçersiz değer yok sayılır.
+  const langParam = request.nextUrl.searchParams.get(LANG_PARAM);
+  const entryLang = isLocale(langParam) ? langParam : null;
+  if (
+    entryLang &&
+    entryParam !== "1" &&
+    entryParam !== "0" &&
+    (request.method === "GET" || request.method === "HEAD")
+  ) {
+    const url = request.nextUrl.clone();
+    url.searchParams.delete(LANG_PARAM);
+    const langResponse = NextResponse.redirect(url);
+    langResponse.cookies.set("NEXT_LOCALE", entryLang, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+    langResponse.headers.set("Content-Security-Policy", buildCsp(null));
+    return langResponse;
+  }
   if ((entryParam === "1" || entryParam === "0") && (request.method === "GET" || request.method === "HEAD")) {
     const url = request.nextUrl.clone();
     url.searchParams.delete(MOBILE_APP_PARAM);
+    url.searchParams.delete(LANG_PARAM);
     const entryResponse = NextResponse.redirect(url);
+    if (entryLang) {
+      entryResponse.cookies.set("NEXT_LOCALE", entryLang, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
+    }
     // Kaçış kapısı (`sp_app=0`) GERÇEK uygulamanın içinde işe yaramamalı:
     // WhatsApp'taki satın alma linkleri (/plan-sec, /abonelik → next.config.ts)
     // bu parametreyi taşır; link Android'de uygulama bağlantısıyla TWA'nın
