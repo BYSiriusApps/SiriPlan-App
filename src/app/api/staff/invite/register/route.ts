@@ -3,6 +3,7 @@ import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { sanitizePermissions } from "@/lib/permissions";
 import { isSingleUserPlan } from "@/lib/entitlements";
 import { limitByIp, tooManyRequests } from "@/lib/rate-limit";
+import { logAccess } from "@/lib/access-log";
 
 // token 48 karakterlik hex üretiliyor (aynı desen: accept/route.ts)
 const TOKEN_RE = /^[a-f0-9]{16,64}$/i;
@@ -136,6 +137,9 @@ export async function POST(req: NextRequest) {
   if (invite.staff_id) {
     await admin.from("staff").update({ email: invite.email }).eq("id", invite.staff_id).is("email", null);
   }
+
+  // 5651 trafik bilgisi kaydı (hata kaydı engellemez)
+  await logAccess({ req, event: "staff_signup", userId, orgId: invite.org_id });
 
   // Oturumu kur — /api/auth/login'deki aynı cookie-aware client deseni.
   const supabase = await createClient();

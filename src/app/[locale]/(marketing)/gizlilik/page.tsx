@@ -88,6 +88,9 @@ export default async function GizlilikPage() {
           <p className="text-muted-foreground leading-relaxed mt-2">
             {t("privacyPage.s8P2")}
           </p>
+          <p className="text-muted-foreground leading-relaxed mt-2">
+            {t("privacyPage.s8P3")}
+          </p>
         </section>
 
         <section>

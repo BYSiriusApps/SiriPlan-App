@@ -863,7 +863,7 @@
   "privacyPage": {
     "metaDescription": "Política de privacidad de SiriPlan: descubre cómo procesamos tus datos personales.",
     "pageTitle": "Política de Privacidad",
-    "lastUpdated": "Última actualización: octubre de 2026",
+    "lastUpdated": "Última actualización: diciembre de 2026",
     "translationNote": "Esta es una traducción al español para tu comodidad. En caso de discrepancia, prevalece el original en turco.",
     "s1Title": "1. Responsable del Tratamiento de Datos",
     "s1P1": "Esta política de privacidad se aplica a la plataforma <strong>SiriPlan</strong> operada por <strong>BY Sirius Group Ai and Technology Co Ltd.</strong> (la \"Empresa\", \"nosotros\"). La Empresa actúa como responsable del tratamiento en virtud de la Ley N.º 6698 de Protección de Datos Personales (KVKK).",
@@ -904,6 +904,7 @@
     "s8Title": "7. Eliminación de Cuenta y Retención de Datos",
     "s8P1": "Como propietario de un negocio y usuario individual, puedes solicitar la eliminación de tu cuenta y de todos los datos asociados directamente desde la aplicación/panel web a través de Configuración > Eliminar mi cuenta o enviando una solicitud a privacy@bysirius.com. Tu solicitud se atenderá de inmediato conforme a las políticas de las tiendas de aplicaciones y los estándares de privacidad.",
     "s8P2": "Los datos de contacto de tu negocio y los identificadores personales en los registros de tus clientes (nombre, teléfono, correo) se anonimizan. Los registros financieros, como el historial de citas e ingresos, pueden conservarse de forma anonimizada y agregada durante el período de retención legal exigido por el Código de Comercio de Turquía.",
+    "s8P3": "Conservación legal: incluso después de eliminar tu cuenta, los datos de tráfico de inicios de sesión y registros (dirección IP, fecha y hora, información del navegador) se conservan durante 2 años conforme a la Ley turca n.º 5651 y su reglamento; los registros de aceptación del contrato de venta a distancia se conservan 3 años conforme al Reglamento turco de contratos a distancia; y los registros de facturas y pagos durante el plazo exigido por la normativa fiscal y mercantil. Estos registros se guardan con acceso restringido únicamente para cumplir obligaciones legales y atender posibles disputas, y se eliminan automáticamente al finalizar el plazo.",
     "s9Title": "8. Cambios en la Política",
     "s9P": "Los cambios en esta política se anunciarán a través de la plataforma. Continuar utilizando la plataforma después de que los cambios entren en vigor implica la aceptación de la política actualizada.",
     "s10Title": "9. Usuarios Internacionales y Disposiciones Aplicables",
