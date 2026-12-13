@@ -183,10 +183,10 @@ export default function PlanSecPage() {
         });
       let res = await post();
       let data = await res.json();
-      // Mini / Mini Lite tek personeldir: fazla aktif personel silinmez, ödeme sonrası pasife alınır.
+      // Mini / Mini Lite (1) ve Starter (8) personel sınırı: fazla aktif personel silinmez, ödeme sonrası pasife alınır.
       // Sunucu önce açık onay ister; onaylanırsa aynı istek onayla tekrarlanır (hata ekranı yok).
       if (data?.code === "STAFF_DEACTIVATION_ACK_REQUIRED") {
-        if (!window.confirm(tp("staff_deactivate_confirm", { count: Number(data.activeStaffCount) || 2 }))) {
+        if (!window.confirm(tp("staff_deactivate_confirm", { count: Number(data.activeStaffCount) || 2, limit: Number(data.staffLimit) || 1 }))) {
           setLoading(null);
           return;
         }
