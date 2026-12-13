@@ -56,6 +56,7 @@ export function ChangePlanButton({
   const [liteAck, setLiteAck] = useState(false);
   // Mini / Mini Lite'a geçişte fazla aktif personel pasife alınır (silinmez) — açık onay kutusu zorunlu.
   const [staffOver, setStaffOver] = useState<number | null>(null);
+  const [staffLimit, setStaffLimit] = useState(1);
   const [staffAck, setStaffAck] = useState(false);
   const router = useRouter();
 
@@ -69,6 +70,7 @@ export function ChangePlanButton({
         return;
       }
       setStaffOver(typeof data.staffOverLimit === "number" ? data.staffOverLimit : null);
+      setStaffLimit(typeof data.staffLimit === "number" ? data.staffLimit : 1);
       setStaffAck(false);
       setPreview(data as Preview);
     } catch {
@@ -138,7 +140,7 @@ export function ChangePlanButton({
         )}
         {staffOver !== null && (
           <div className="rounded-lg border border-amber-300 bg-amber-50 dark:bg-amber-950/30 p-3 space-y-2 text-xs">
-            <p>{tp("staff_deactivate_warning", { count: staffOver })}</p>
+            <p>{tp("staff_deactivate_warning", { count: staffOver, limit: staffLimit })}</p>
             <label className="flex items-start gap-2 cursor-pointer">
               <input type="checkbox" className="mt-0.5" checked={staffAck} onChange={(e) => setStaffAck(e.target.checked)} />
               <span className="font-medium">{tp("staff_deactivate_ack")}</span>

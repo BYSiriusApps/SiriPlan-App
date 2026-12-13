@@ -4,7 +4,7 @@ import { getStripe, PLANS, type PlanKey } from "@/lib/stripe/config";
 import { applyPlanToOrg } from "@/lib/stripe/apply-plan";
 import { createClient, createAdminClient } from "@/lib/supabase/server";
 import { isMobileApp } from "@/lib/mobile-app";
-import { activeStaffBlockingPlan, staffBlockingMessage } from "@/lib/stripe/plan-guard";
+import { activeStaffBlockingPlan, staffBlockingMessage, staffLimitForPlan } from "@/lib/stripe/plan-guard";
 import { isEphemeralPlan } from "@/lib/data-retention";
 
 export const dynamic = "force-dynamic";
@@ -78,10 +78,10 @@ export async function POST(req: NextRequest) {
 
   // Mini / Mini Lite'a düşerken aktif personel sayısı planın sınırını aşıyorsa değişiklik ENGELLENMEZ;
   // fazla personel plan uygulanınca pasife alınır (silinmez). Önce kullanıcıdan açık onay istenir.
-  const blockingStaff = await activeStaffBlockingPlan(member.org_id, plan);
+  const blockingStaff = await activeStaffBlockingPlan(member.org_id, plan, org.plan);
   if (blockingStaff !== null && body?.acknowledge_staff_deactivation !== true) {
     return NextResponse.json(
-      { error: staffBlockingMessage(blockingStaff), code: "STAFF_DEACTIVATION_ACK_REQUIRED", activeStaffCount: blockingStaff },
+      { error: staffBlockingMessage(blockingStaff, plan), code: "STAFF_DEACTIVATION_ACK_REQUIRED", activeStaffCount: blockingStaff, staffLimit: staffLimitForPlan(plan) },
       { status: 409 }
     );
   }

@@ -99,12 +99,40 @@ const nextConfig: NextConfig = {
         // adresleri kullanır ki hedef değişirse Meta'ya yeniden onay gerekmesin.
         // Geçici (307): hedef ileride değişebilir.
         source: "/plan-sec",
-        destination: "/auth/plan-sec?sp_app=0",
+        destination: "/auth/plan-sec?sp_app=0&sp_lang=tr",
         permanent: false,
       },
       {
         source: "/abonelik",
-        destination: "/dashboard/abonelik?sp_app=0",
+        destination: "/dashboard/abonelik?sp_app=0&sp_lang=tr",
+        permanent: false,
+      },
+      // Dile özel kısa linkler (EN/RU/AR/DE/ES WhatsApp şablonları). `sp_lang`
+      // proxy.ts'te NEXT_LOCALE çerezini yazar → sayfa mesajın dilinde açılır
+      // (aksi halde Türkiye IP'sinden açılan link Türkçe gösteriliyordu).
+      {
+        source: "/:lang(en|ru|ar|de|es)/subscription",
+        destination: "/dashboard/abonelik?sp_app=0&sp_lang=:lang",
+        permanent: false,
+      },
+      {
+        source: "/:lang(en|ru|ar|de|es)/choose-plan",
+        destination: "/auth/plan-sec?sp_app=0&sp_lang=:lang",
+        permanent: false,
+      },
+      {
+        source: "/:lang(en|ru|ar|de|es)/guide",
+        destination: "/dashboard/rehber?sp_lang=:lang",
+        permanent: false,
+      },
+      {
+        source: "/:lang(en|ru|ar|de|es)/features",
+        destination: "/:lang/ozellikler",
+        permanent: false,
+      },
+      {
+        source: "/:lang(en|ru|ar|de|es)/download",
+        destination: "/:lang/indir",
         permanent: false,
       },
       {

@@ -842,7 +842,18 @@ Kod canlıda (PR #191 + #196), ama aşağıdakiler **henüz uçtan uca test edil
 - [ ] `stripe` 23.x tipleri API sürümü `2026-10-28/11-18.endive`'i bekliyor; kod `2026-08-26.dahlia`'ya sabit. `tsc` 7 hata veriyor (`lib/stripe/config.ts` apiVersion; `payment_method_types` → addon/checkout/sms-pack/wa-pack; `billing_cycle_anchor`/`payment_behavior` → change-plan + preview). `ignoreBuildErrors` açık olduğu için derleme/çalışma etkilenmiyor (başlık dahlia kalıyor, davranış aynı).
   Düzeltme = API sürümünü yükseltmek (ödeme/plan değişimi/proration davranışı riski): AYRI oturumda, Stripe changelog okunup test-mode ile yapılmalı. Ödeme akışlarına bu yüzden dokunulmadı.
 
-## 22. Yasal saklama + WA dile özel linkler (13 Ara 2026)
+## 22. Kalan işler — mağaza uyumu / WA satın alma linkleri oturumu (13 Ara 2026)
+
+Yapılanlar: PR #246 (native ödeme yüzeyleri kapatıldı, web satın alma rehberi, ödeme alınamadı WA, tur adımları), #247 (WA satın alma linkleri siriplan.com/plan-sec ve /abonelik; 36 şablon 6 dilde APPROVED), #248 (periyodik test kaydı).
+
+- [ ] **Periyodik testin randevu akışı turu:** demo org + test numaraları (sahip 5553287509, personel 5355032634) ile karışık dillerde onay / hatırlatma / yeni saat önerisi / iptal; test randevularını temizle, sonucu docs/PERIYODIK-TEST.md'ye yaz. 13 Ara'da yalnız şablon turu yapıldı.
+- [ ] **Giriş sonrası hedefe dönüş:** oturumu kapalı kullanıcı WA linkine (/abonelik, /plan-sec) tıklayınca girişten sonra /dashboard'a düşüyor, hedef sayfaya değil. Giriş akışına güvenli (yalnız iç yol, open-redirect korumalı) bir next parametresi gerekir — auth kodu, ayrı onayla yapılmalı.
+- [ ] **Ödeme alınamadı uçtan uca testi:** Stripe test-mode'da invoice.payment_failed ile webhook → past_due → WA mesajı zinciri doğrulanmadı (demo/inceleme hesabı kilitlenmesin diye). Mesajın kendisi test numarasına gönderilip doğrulandı. Yalnız ilk past_due geçişinde ve subscription_create dışında gider.
+- [ ] **PR #250 (fix/wa-link-dil, başka oturum):** dile özel kısa linkler — #247'deki /plan-sec ve /abonelik yönlendirmelerinin üzerine çalışıyor; merge öncesi gözden geçir, sp_app=0 + gerçek uygulama korumasını (proxy.ts) bozmadığını test et.
+- [ ] **Bir sonraki periyodik test:** ~15-16 Ara 2026 (bulut cron /api/cron/test-mesajlari ayrıca 3 günde bir çalışıyor).
+- [ ] **Küçük not:** proxy.ts MOBILE_APP_LEGAL_RE yalnız tr/en/ru/ar önekli yasal sayfaları kabul ediyor; de/es yok (native'de /de/kvkk gibi yollar panele yönlenir). Güvenlik kritik dosya — ayrı onayla.
+
+## 23. Yasal saklama + WA dile özel linkler (13 Ara 2026)
 
 **Yapıldı:** PR #249 main'de (5651 erişim logu `access_logs` 2 yıl, mesafeli satış/ETK onay arşivi `legal_records` 3 yıl, `audit_logs` FK ON DELETE SET NULL, günlük cron'da `purge_legal_retention()`, gizlilik metni 6 dilde, `docs/legal/SAKLAMA-IMHA-POLITIKASI.md`). Migration 20261213 canlı veritabanında uygulanmış (tablolar mevcut).
 
@@ -852,6 +863,6 @@ Kod canlıda (PR #191 + #196), ama aşağıdakiler **henüz uçtan uca test edil
 - **Saklama ayrımı (karar 13 Ara):** salon sahibi hesap/ödeme/onay/giriş kayıtları 5651 sonucundan bağımsız SAKLANIR (SiriPlan veri sorumlusu). Salonun müşteri/randevu verisi için saklama zorunluluğu YOK (salon veri sorumlusu, SiriPlan veri işleyen); Mini Lite silmesi uygun. Ayrıntı: docs/legal/SAKLAMA-IMHA-POLITIKASI.md.
 - [ ] **Mini Lite koşullarına cümle** (avukat teyidiyle, 6 dil): "Randevu kayıtları tutulmaz; vergi/muhasebe kayıtlarınızı ayrıca tutmak sizin sorumluluğunuzdadır."
 - [ ] **Hesap silmede kampanya izin kayıtlarının dışa aktarımı:** silme onay ekranında salona hatırlatma + `customer_consents` CSV indirme (salonun ETK 3 yıl yükümlülüğü için).
-- [ ] **PR #250 (WA dile özel kısa linkler, `sp_lang`):** `docs/PERIYODIK-TEST.md` çakışması var → main'i branch'e alıp 13 Ara satırlarını koruyarak çöz, merge et. Öneri: tamamla (Türkiye IP'li, çerezi olmayan yabancı dilli salon sahibi şu an ödeme/abonelik sayfasını Türkçe görüyor).
+- [x] **PR #250 (WA dile özel kısa linkler, `sp_lang`):** 13 Ara'da main'e alındı.
 - [ ] **#250 canlıya çıktıktan sonra:** `/ru/subscription`, `/en/choose-plan`, `/ar/guide` vb. canlıda dene → ertesi gün (13 Ara'da 36 şablon zaten düzenlendi, Meta günde 1 düzenleme) `scripts/_tmp/update_lang_links.mjs` (önce `--dry`) ile TR dışı 35 şablonu güncelle, hepsinin APPROVED olduğunu kontrol et. Script gitignored `_tmp`'de; kaybolursa: gövdedeki link `/{dil}/guide|features|choose-plan|subscription|download` olacak.
 - [ ] **Test teyidi:** 13 Ara es/ru/en randevu akışı mesajları sahip (5553287509) ve personel (5355032634) telefonuna geldi mi — kullanıcı teyidi.
