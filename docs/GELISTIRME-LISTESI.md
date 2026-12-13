@@ -846,7 +846,7 @@ Kod canlıda (PR #191 + #196), ama aşağıdakiler **henüz uçtan uca test edil
 
 Yapılanlar: PR #246 (native ödeme yüzeyleri kapatıldı, web satın alma rehberi, ödeme alınamadı WA, tur adımları), #247 (WA satın alma linkleri siriplan.com/plan-sec ve /abonelik; 36 şablon 6 dilde APPROVED), #248 (periyodik test kaydı).
 
-- [ ] **Periyodik testin randevu akışı turu:** demo org + test numaraları (sahip 5553287509, personel 5355032634) ile karışık dillerde onay / hatırlatma / yeni saat önerisi / iptal; test randevularını temizle, sonucu docs/PERIYODIK-TEST.md'ye yaz. 13 Ara'da yalnız şablon turu yapıldı.
+- [x] **Periyodik testin randevu akışı turu (13 Ara yapıldı: es/ru/en 3/3 OK, bkz. PERIYODIK-TEST.md):** demo org + test numaraları (sahip 5553287509, personel 5355032634) ile karışık dillerde onay / hatırlatma / yeni saat önerisi / iptal; test randevularını temizle, sonucu docs/PERIYODIK-TEST.md'ye yaz. 13 Ara'da yalnız şablon turu yapıldı.
 - [ ] **Giriş sonrası hedefe dönüş:** oturumu kapalı kullanıcı WA linkine (/abonelik, /plan-sec) tıklayınca girişten sonra /dashboard'a düşüyor, hedef sayfaya değil. Giriş akışına güvenli (yalnız iç yol, open-redirect korumalı) bir next parametresi gerekir — auth kodu, ayrı onayla yapılmalı.
 - [ ] **Ödeme alınamadı uçtan uca testi:** Stripe test-mode'da invoice.payment_failed ile webhook → past_due → WA mesajı zinciri doğrulanmadı (demo/inceleme hesabı kilitlenmesin diye). Mesajın kendisi test numarasına gönderilip doğrulandı. Yalnız ilk past_due geçişinde ve subscription_create dışında gider.
 - [x] **PR #250 (fix/wa-link-dil) — 13 Ara'da merge edildi (proxy.ts incelendi: yalnız dil çerezi yazar, yetkiyi gevşetmez):** dile özel kısa linkler — #247'deki /plan-sec ve /abonelik yönlendirmelerinin üzerine çalışıyor; merge öncesi gözden geçir, sp_app=0 + gerçek uygulama korumasını (proxy.ts) bozmadığını test et.
@@ -857,9 +857,23 @@ Yapılanlar: PR #246 (native ödeme yüzeyleri kapatıldı, web satın alma rehb
 
 Yapılanlar: PR #223 (Mini Lite), #235 (Mini/Lite'a geçişte fazla personel pasife alınır), #237 (Lite plan kartı çeviri anahtarları), #238 (Mini/Lite sahibi profil kaydı hatası + bildirim kutucuğu), #250 (WA dile özel linkler), #253 (Starter 8 personel sınırı geçişte, onaylı, silmeden).
 
-- [ ] **Meta şablonları:** PR #250 deploy sonrası 35 şablonun linklerini Meta'da güncelle.
+- [ ] **Meta şablonları:** PR #250 deploy sonrası 35 şablonun linklerini Meta'da güncelle. (Ayrıntı ve script: §24.)
 - [ ] **Vercel env teyidi:** STRIPE_PRICE_LITE_MONTHLY/ANNUAL ve STRIPE_PRICE_MINI_MONTHLY/ANNUAL Production'da tanımlı mı (yerel .env.local + Stripe doğrulandı, Vercel okunamadı). Eski ₺399 Mini aboneleri varsa STRIPE_PRICE_MINI_LEGACY_MONTHLY/ANNUAL ekle.
 - [ ] **Avukat teyidi:** Mini Lite yasal metni ve müşteri rıza kaydının atlanması (KVKK).
 - [ ] **Mini Lite canlı doğrulamaları:** saatlik pg_cron işinin varlığı; 30 günlük geçiş süresi dolunca purge_expired_retention_history (Kalkedon SAğlık için data_retention_until = 5 Oca 2027). Kalkedon'da geçiş öncesi kayıt görünmüyor (geriye dönük doğrulanamadı).
 - [ ] **Güvenlik / izleme otomasyonu (öneri, henüz kurulmadı):** her PR'da isolation CI işi (şu an skipping), RLS/migration kapsam betiği, select("*") lint kuralı, gitleaks; haftalık anon erişim taraması + canlı duman testi; aylık /security-review; Vercel/Supabase log uyarıları; purge-ephemeral cron günlük doğrulaması.
 - [ ] **Stripe gerçek akış testi:** Pro→Starter/Mini/Lite geçişleri test-mode'da uçtan uca (checkout/portal/webhook); .env.local canlı anahtar içerir.
+
+## 24. Yasal saklama + WA dile özel linkler (13 Ara 2026)
+
+**Yapıldı:** PR #249 main'de (5651 erişim logu `access_logs` 2 yıl, mesafeli satış/ETK onay arşivi `legal_records` 3 yıl, `audit_logs` FK ON DELETE SET NULL, günlük cron'da `purge_legal_retention()`, gizlilik metni 6 dilde, `docs/legal/SAKLAMA-IMHA-POLITIKASI.md`). Migration 20261213 canlı veritabanında uygulanmış (tablolar mevcut).
+
+- [ ] **Canlı doğrulama (#249):** bir giriş/kayıt sonrası `access_logs`'a satır düşüyor mu; ilk mesafeli satış onayı `legal_records`'a kopyalanıyor mu bak.
+- [ ] **Avukat teyidi:** 5651 yer sağlayıcı yükümlülüğü UK Ltd için geçerli mi; VERBİS kaydı + TR temsilci gerekli mi (bkz. SAKLAMA-IMHA-POLITIKASI.md "açık sorular").
+  + Kampanya mesajları salon numarasından teknik olarak SiriPlan üzerinden gittiği için SiriPlan ETK anlamında "aracı hizmet sağlayıcı" mı (İYS kontrolü yükümlülüğü)?
+- **Saklama ayrımı (karar 13 Ara):** salon sahibi hesap/ödeme/onay/giriş kayıtları 5651 sonucundan bağımsız SAKLANIR (SiriPlan veri sorumlusu). Salonun müşteri/randevu verisi için saklama zorunluluğu YOK (salon veri sorumlusu, SiriPlan veri işleyen); Mini Lite silmesi uygun. Ayrıntı: docs/legal/SAKLAMA-IMHA-POLITIKASI.md.
+- [ ] **Mini Lite koşullarına cümle** (avukat teyidiyle, 6 dil): "Randevu kayıtları tutulmaz; vergi/muhasebe kayıtlarınızı ayrıca tutmak sizin sorumluluğunuzdadır."
+- [ ] **Hesap silmede kampanya izin kayıtlarının dışa aktarımı:** silme onay ekranında salona hatırlatma + `customer_consents` CSV indirme (salonun ETK 3 yıl yükümlülüğü için).
+- [x] **PR #250 (WA dile özel kısa linkler, `sp_lang`):** 13 Ara'da main'e alındı.
+- [ ] **#250 canlıya çıktıktan sonra:** `/ru/subscription`, `/en/choose-plan`, `/ar/guide` vb. canlıda dene → ertesi gün (13 Ara'da 36 şablon zaten düzenlendi, Meta günde 1 düzenleme) `scripts/_tmp/update_lang_links.mjs` (önce `--dry`) ile TR dışı 35 şablonu güncelle, hepsinin APPROVED olduğunu kontrol et. Script gitignored `_tmp`'de; kaybolursa: gövdedeki link `/{dil}/guide|features|choose-plan|subscription|download` olacak.
+- [ ] **Test teyidi:** 13 Ara es/ru/en randevu akışı mesajları sahip (5553287509) ve personel (5355032634) telefonuna geldi mi — kullanıcı teyidi.
