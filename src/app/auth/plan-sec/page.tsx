@@ -12,6 +12,7 @@ import { formatPrice, DEFAULT_PRICING, type PricingCurrency } from "@/lib/pricin
 import { useTranslations } from "next-intl";
 import { PurchaseConsent, EMPTY_CONSENT, isConsentComplete, type PurchaseConsentValue } from "@/components/legal/PurchaseConsent";
 import { tm } from "@/lib/toast-i18n";
+import { isPlanBlockedForBusinessType } from "@/lib/plan-sector-rules";
 
 const SUPPORT_EMAIL = "info@bysirius.com";
 const SUPPORT_PHONE = "+905355032634";
@@ -127,6 +128,8 @@ export default function PlanSecPage() {
   // fiyat/satın alma arayüzü göstermez — yalnızca client-side'da anlaşılabilir
   // çünkü bu sayfa "use client" (bkz. lib/mobile-app-shared.ts).
   const [mobileApp, setMobileApp] = useState(false);
+  // İşletme kategorisi: sağlık alanı (diyetisyen, doktor, diş kliniği) Mini Lite'ı seçemez (sunucu da doğrular).
+  const [orgType, setOrgType] = useState<string | null>(null);
 
   // ?expired=1 — dashboard süresi dolduğu için yönlendirdiyse banner göster
   // (useSearchParams statik prerender'da Suspense istediği için window'dan okunur)
@@ -153,6 +156,7 @@ export default function PlanSecPage() {
       .then((r) => (r.ok ? r.json() : null))
       .then((d) => {
         if (!d?.org) return;
+        setOrgType(typeof d.org.type === "string" ? d.org.type : null);
         const paid = d.org.plan !== "trial" && d.org.subscription_status === "active";
         const trialOk =
           d.org.plan === "trial" &&
@@ -169,6 +173,10 @@ export default function PlanSecPage() {
       setConsentWarn(true);
       toast.error(tConsent("missing"));
       document.getElementById("pc-box")?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+    if (isPlanBlockedForBusinessType(planKey, orgType)) {
+      toast.error(tp("lite_health_blocked"));
       return;
     }
     // Mini Lite: veri randevu bitince silinir — açık onay olmadan ödeme açılmaz (sunucu da doğrular).
@@ -414,11 +422,14 @@ export default function PlanSecPage() {
                     size="lg"
                     variant={plan.key === "business" || plan.highlight ? "default" : "outline"}
                     onClick={() => handleSelect(plan.key)}
-                    disabled={loading === plan.key}
+                    disabled={loading === plan.key || isPlanBlockedForBusinessType(plan.key, orgType)}
                   >
                     {loading === plan.key ? <Loader2 className="h-4 w-4 animate-spin mr-2" /> : null}
                     {plan.key === "business" ? tp("hemen_satin_al") : plan.highlight ? tp("hemen_basla") : tp("sec")}
                   </Button>
+                  {isPlanBlockedForBusinessType(plan.key, orgType) && (
+                    <p className="mt-2 text-xs text-muted-foreground">{tp("lite_health_blocked")}</p>
+                  )}
                 </CardContent>
               </Card>
             );

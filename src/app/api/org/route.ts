@@ -3,6 +3,7 @@ import { getActiveMember } from "@/lib/active-org";
 import { createClient } from "@/lib/supabase/server";
 import { isValidTaxNumber, normalizeTaxNumber, TAX_NUMBER_ERROR } from "@/lib/tax-number";
 import { hasPermission } from "@/lib/permissions";
+import { isPlanBlockedForBusinessType, SECTOR_PLAN_BLOCKED_CODE } from "@/lib/plan-sector-rules";
 
 // 'staff' rolünün randevu formu, bekleme listesi, stok gibi kendi erişebildiği
 // sayfalarda ihtiyaç duyduğu alanlar. Bunun dışında kalan HER ŞEY —
@@ -72,6 +73,22 @@ export async function PATCH(req: NextRequest) {
   const updates: Record<string, unknown> = {};
   for (const key of ALLOWED) {
     if (key in body) updates[key] = body[key];
+  }
+
+  // Mini Lite (kayıt tutmayan plan) sağlık alanı kategorilerine kapalı: Lite'taki bir işletme
+  // kategorisini diyetisyen/doktor/diş kliniğine ÇEVİREMEZ. Kategori aynı kalıyorsa (ör. ayarlar
+  // formu tüm alanları gönderir) kayıt eskisi gibi geçer.
+  if ("type" in updates) {
+    const current = (member as unknown as { organizations?: { plan?: string | null; type?: string | null } }).organizations;
+    if (updates.type !== current?.type && isPlanBlockedForBusinessType(current?.plan, updates.type as string)) {
+      return NextResponse.json(
+        {
+          error: "Mini Lite planında işletme türü diyetisyen, doktor veya diş kliniği yapılamaz; bu işletmelerin danışan/hasta kayıtlarını saklaması gerekir. Önce Mini veya üstü bir plana geçin.",
+          code: SECTOR_PLAN_BLOCKED_CODE,
+        },
+        { status: 400 }
+      );
+    }
   }
 
   if ("tax_number" in updates) {

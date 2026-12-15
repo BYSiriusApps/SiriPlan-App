@@ -1521,7 +1521,8 @@
       "titlePurchase": "Crea tu Cuenta para Pagar",
       "subtitlePurchase": "Serás redirigido al pago seguro tras el registro",
       "submitPurchase": "Continuar al Pago",
-      "checkoutFailed": "No se pudo abrir la página de pago. Puedes intentarlo de nuevo desde tu panel de control."
+      "checkoutFailed": "No se pudo abrir la página de pago. Puedes intentarlo de nuevo desde tu panel de control.",
+      "liteHealthBlocked": "Mini Lite no está disponible para negocios de salud como dietistas, médicos y clínicas dentales, porque deben conservar los registros de clientes/pacientes. Elige Mini o un plan superior."
     }
   },
   "booking": {
@@ -4293,6 +4294,7 @@
       "plan_business_f3": "Soporte prioritario",
       "plan_business_f4": "Integraciones personalizadas",
       "lite_confirm": "Mini Lite no guarda registros de clientes; los datos se eliminan de forma automática y permanente cuando se completa o cancela una cita. ¿Quieres continuar?",
+      "lite_health_blocked": "Mini Lite no está disponible para negocios de salud como dietistas, médicos y clínicas dentales, porque deben conservar los registros de clientes/pacientes. Elige Mini o un plan superior.",
       "staff_deactivate_confirm": "Este plan incluye hasta {limit} empleados activos; ahora tienes {count} empleados activos. Si continúas, el registro del propietario y los más antiguos (en total {limit}) siguen activos y el resto se desactiva (no se elimina; puedes reactivarlos al mejorar el plan). ¿Continuar?"
     },
     "pwaKart": {

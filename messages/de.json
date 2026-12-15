@@ -1521,7 +1521,8 @@
       "titlePurchase": "Erstellen Sie Ihr Konto zur Kasse",
       "subtitlePurchase": "Sie werden nach der Registrierung zur sicheren Zahlung weitergeleitet",
       "submitPurchase": "Weiter zur Zahlung",
-      "checkoutFailed": "Die Zahlungsseite konnte nicht geöffnet werden. Sie können es vom Dashboard aus erneut versuchen."
+      "checkoutFailed": "Die Zahlungsseite konnte nicht geöffnet werden. Sie können es vom Dashboard aus erneut versuchen.",
+      "liteHealthBlocked": "Mini Lite ist für Gesundheitsbetriebe wie Ernährungsberater, Ärzte und Zahnarztpraxen nicht verfügbar, da sie Kunden-/Patientenakten aufbewahren müssen. Bitte wählen Sie Mini oder einen höheren Tarif."
     }
   },
   "booking": {
@@ -4293,6 +4294,7 @@
       "plan_business_f3": "Prioritäts-Support",
       "plan_business_f4": "Individuelle Integrationen",
       "lite_confirm": "Mini Lite speichert keine Kundendaten; Daten werden nach Abschluss oder Absage eines Termins automatisch und endgültig gelöscht. Möchten Sie fortfahren?",
+      "lite_health_blocked": "Mini Lite ist für Gesundheitsbetriebe wie Ernährungsberater, Ärzte und Zahnarztpraxen nicht verfügbar, da sie Kunden-/Patientenakten aufbewahren müssen. Bitte wählen Sie Mini oder einen höheren Tarif.",
       "staff_deactivate_confirm": "Dieser Tarif umfasst bis zu {limit} aktive Mitarbeiter; aktuell haben Sie {count} aktive Mitarbeiter. Wenn Sie fortfahren, bleiben der Datensatz des Inhabers und die ältesten Datensätze (insgesamt {limit}) aktiv, die übrigen werden deaktiviert (nicht gelöscht; beim Upgrade wieder aktivierbar). Fortfahren?"
     },
     "pwaKart": {

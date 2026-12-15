@@ -1504,7 +1504,8 @@
       "titlePurchase": "Create Your Account to Checkout",
       "subtitlePurchase": "You'll be redirected to secure payment after signup",
       "submitPurchase": "Continue to Payment",
-      "checkoutFailed": "Couldn't open the payment page. You can try again from your dashboard."
+      "checkoutFailed": "Couldn't open the payment page. You can try again from your dashboard.",
+      "liteHealthBlocked": "Mini Lite is not available for healthcare businesses such as dietitians, doctors and dental clinics, because they need to keep client/patient records. Please choose Mini or a higher plan."
     }
   },
   "dashboard": {
@@ -4293,6 +4294,7 @@
       "plan_business_f3": "Priority support",
       "plan_business_f4": "Custom integrations",
       "lite_confirm": "Mini Lite does not keep customer records; data is deleted automatically and permanently when an appointment is completed or cancelled. Do you want to continue?",
+      "lite_health_blocked": "Mini Lite is not available for healthcare businesses such as dietitians, doctors and dental clinics, because they need to keep client/patient records. Please choose Mini or a higher plan.",
       "staff_deactivate_confirm": "This plan includes up to {limit} active staff; you currently have {count} active staff. If you continue, the owner's staff record and the oldest records (up to {limit} in total) stay active and the others are deactivated (not deleted; you can reactivate them when you upgrade). Continue?"
     },
     "pwaKart": {
