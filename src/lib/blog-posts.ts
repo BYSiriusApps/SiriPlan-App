@@ -863,6 +863,109 @@ Doğru randevu sistemi, sektörünüzün ritmine uyan sistemdir: nail'de süre, 
       },
     ],
   },
+  {
+    slug: "salon-stok-takibi-barkodla-urun-satisi",
+    category: "Ciro",
+    title: "Salon Stok Takibi ve Barkodla Ürün Satışı Rehberi",
+    excerpt: "Şampuan, boya, bakım ürünü: salon stoğunu Excel'siz takip edin, barkodla saniyeler içinde satış yapın, biten ürünü önceden fark edin.",
+    date: "15 Aralık 2026",
+    isoDate: "2026-12-15",
+    readTime: "6 dk",
+    author: "SiriPlan Ekibi",
+    content: `
+Raftaki şampuan, depodaki saç boyası, tezgâhta satılan bakım serumu... Salonların çoğunda ürün hem hizmette kullanılır hem müşteriye satılır, ama stok hâlâ "göz kararı" yönetilir. Sonuç tanıdıktır: boya tam randevu günü biter, satılan ürünün parası kasaya girmiş ama deftere yazılmamıştır, ay sonunda kâr hesabı tutmaz. Bu rehberde **salon stok takibini** ve **barkodla ürün satışını** pratik adımlarla anlatıyoruz.
+
+## 1. Stok Takibi Salona Ne Kazandırır?
+
+- **Randevu kaybını önler:** Boya ya da oksidan bittiği için ertelenen randevu, hem gelir hem müşteri güveni kaybıdır.
+- **Gizli zararı görünür kılar:** Kaybolan, bozulan ya da kayıtsız kullanılan ürün, ölçülmedikçe fark edilmez.
+- **Ürün satışından ek ciro sağlar:** Hizmet sonrası önerilen bakım ürünü, salonun en kolay ek gelir kaynağıdır.
+- **Doğru kâr hesabı verir:** Ürünün alış ve satış fiyatı kayıtlı olunca hangi ürünün kazandırdığı netleşir.
+
+## 2. Stokta Neleri Takip Etmelisiniz?
+
+Her ürün için tutulması gereken temel bilgiler şunlardır:
+
+| Bilgi | Neden önemli? |
+|---|---|
+| Ürün adı ve kategori | Boya, bakım, sarf malzemesi gibi grupları ayırmak için |
+| Mevcut adet | Elde ne kaldığını anlık görmek için |
+| Kritik stok eşiği | Bitmeden sipariş vermek için |
+| Alış fiyatı | Stok değerini ve maliyeti hesaplamak için |
+| Satış fiyatı | Kâr marjını görmek için |
+| Barkod | Satışı ve sayımı hızlandırmak için |
+
+**Örnek:** Bir saç bakım serumunu 250 ₺'ye alıp 400 ₺'ye satıyorsanız, ürün başına brüt kârınız 150 ₺'dir. Ayda 20 adet satış, 3.000 ₺ ek brüt kâr demektir; üstelik ek bir randevu saati gerektirmez.
+
+## 3. Stok Yönetiminde En Sık Yapılan Hatalar
+
+- **Sadece ay sonunda saymak:** Eksik ancak iş işten geçtikten sonra fark edilir.
+- **Satışı deftere yazmayı unutmak:** Yoğun saatte yapılan satış kayda geçmez, kasa ile stok tutmaz.
+- **Kritik eşik belirlememek:** Ürün "bir tane kaldı" denildiğinde sipariş verilir, tedarik gecikirse randevu aksar.
+- **Alış fiyatını kaydetmemek:** Hangi ürünün gerçekten kâr bıraktığı bilinmez.
+- **Gelir-gider ile stoğu ayrı yerlerde tutmak:** Aynı satış iki yere elle yazılır, biri mutlaka eksik kalır.
+
+## 4. Barkodla Satış: Neden Daha Hızlı ve Hatasız?
+
+Barkod, ürünü yazıyla aramak yerine tek okutmayla bulmanızı sağlar. Müşteri kasadayken ürün adını listede aramak, fiyatı hatırlamak ve adedi elle düşmek yerine barkodu okutursunuz; ürün, fiyatı ve stok bilgisi önünüze gelir. Bu hem satış süresini kısaltır hem yanlış ürünün düşülmesini önler.
+
+Üründe barkod yoksa sorun değil: salona özel bir kod üretip etiket olarak yapıştırabilirsiniz. Böylece kendi hazırladığınız setler ya da açık satılan ürünler de aynı hızla satılır.
+
+## 5. SiriPlan'da Stok ve Barkodla Satış
+
+SiriPlan'ın **Stok** bölümü bu süreci tek ekranda toplar:
+
+- Ürünü adı, mevcut adedi, **kritik stok eşiği**, alış ve satış fiyatıyla tanımlarsınız. Kritik seviyedeki ürünler listede ayrıca işaretlenir, toplam stok değeri üstte görünür.
+- **"Barkodla Sat"** düğmesiyle telefonun ya da bilgisayarın kamerasını barkod okuyucu olarak kullanırsınız. Kamera kullanılamıyorsa kodu elle de girebilirsiniz.
+- Barkodu olmayan ürün için sistem **salona özel bir kod üretir**; bu kodu etiket olarak yazdırıp ürüne yapıştırabilirsiniz.
+- Satış kaydedildiğinde stoktan otomatik düşülür ve tutar **Gelir-Gider** sayfanıza gelir olarak işlenir. Stok girişi yaptığınızda ise alış tutarı gider olarak kaydedilir. Aynı işlemi iki yere yazmanız gerekmez.
+- Bir ürün kritik eşiğin altına indiğinde size **bildirim** gelir; boya bitmeden siparişinizi verirsiniz.
+
+Stok ve barkodla satış, Mini Lite dışındaki tüm planlarda kullanılabilir. Daha fazla ayrıntı için [özellikler sayfamıza](/ozellikler) göz atabilirsiniz.
+
+## 6. Stok Düzenini Kurmak İçin 5 Adım
+
+1. En çok kullandığınız ve sattığınız 15-20 ürünle başlayın; tüm depoyu ilk gün girmeye çalışmayın.
+2. Her ürüne gerçekçi bir kritik eşik verin: tedarik süresi boyunca harcadığınız miktar kadar.
+3. Alış ve satış fiyatlarını eksiksiz girin; kâr hesabı buna dayanır.
+4. Barkodu olmayan ürünlere kod üretip etiketleyin.
+5. Ayda bir kısa sayım yapın ve sistemdeki adetle karşılaştırın; fark varsa nedenini araştırın.
+
+Ürün satışını hizmetle birleştirmek isterseniz, [seans paketi satışı rehberimiz](/blog/seans-paketi-satisi-takibi-guzellik-salonu) peşin gelir için tamamlayıcı fikirler sunar. Ciro ve vergi tarafı için de [KDV ve komisyon raporlama yazımıza](/blog/kdv-komisyon-raporlama-otomasyonu) bakabilirsiniz.
+
+*Not: Ürün satışlarına ilişkin fatura ve vergi yükümlülükleri için muhasebecinize danışmanız gerekir.*
+
+---
+
+## Sonuç
+
+Stok takibi, salonun görünmeyen giderlerini görünür hale getirir; barkodla satış ise ürün satışını hızlı ve kayıtlı yapar. SiriPlan'da satış stoktan düşer, gelir olarak işlenir ve biten ürün için sizi önceden uyarır.
+
+**14 gün ücretsiz deneyin, ilk ürünlerinizi bugün tanımlayın.**
+    `,
+    faq: [
+      {
+        q: "Salon stok takibi nasıl yapılır?",
+        a: "Her ürün için mevcut adet, kritik stok eşiği, alış ve satış fiyatı kaydedilir. Kullanım ve satışlar düşülür, stok girişleri eklenir. SiriPlan'da bu işlemler Stok bölümünden yapılır ve kritik seviyedeki ürünler ayrıca işaretlenir.",
+      },
+      {
+        q: "Barkodu olmayan ürün nasıl satılır?",
+        a: "SiriPlan, barkodu olmayan ürün için salona özel bir kod üretir. Bu kod etiket olarak yazdırılıp ürüne yapıştırılır ve satışta okutulur. Kod elle de girilebilir.",
+      },
+      {
+        q: "Barkod okutmak için ayrı bir cihaz gerekir mi?",
+        a: "Gerekmez. SiriPlan'da telefonun veya bilgisayarın kamerası barkod okuyucu olarak kullanılabilir. Kamera kullanılamıyorsa kod elle girilir.",
+      },
+      {
+        q: "Ürün satışı gelir-gider kayıtlarına otomatik işlenir mi?",
+        a: "Evet. SiriPlan'da stoktan yapılan satış Gelir-Gider sayfasına gelir olarak, alış fiyatıyla yapılan stok girişi ise gider olarak kaydedilir.",
+      },
+      {
+        q: "Stok ve barkodla satış hangi planlarda var?",
+        a: "Stok takibi ve barkodla satış Mini Lite dışındaki tüm SiriPlan planlarında kullanılabilir. 14 gün ücretsiz deneme ile test edebilirsiniz.",
+      },
+    ],
+  },
 ];
 
 export function getBlogPost(slug: string): BlogPost | undefined {
