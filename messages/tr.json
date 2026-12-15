@@ -1504,7 +1504,8 @@
       "titlePurchase": "Hesap Oluşturun ve Ödemeye Geçin",
       "subtitlePurchase": "Kayıt sonrası güvenli ödeme sayfasına yönlendirileceksiniz",
       "submitPurchase": "Devam Et ve Öde",
-      "checkoutFailed": "Ödeme sayfası açılamadı. Panelinizden tekrar deneyebilirsiniz."
+      "checkoutFailed": "Ödeme sayfası açılamadı. Panelinizden tekrar deneyebilirsiniz.",
+      "liteHealthBlocked": "Mini Lite, diyetisyen, doktor ve diş kliniği gibi sağlık alanındaki işletmeler için kullanılamaz; bu işletmelerin danışan/hasta kayıtlarını saklaması gerekir. Lütfen Mini veya üstü bir plan seçin."
     }
   },
   "dashboard": {
@@ -4297,7 +4298,8 @@
       "plan_business_f3": "Öncelikli destek",
       "plan_business_f4": "Özel entegrasyonlar",
       "staff_deactivate_confirm": "Bu plan en fazla {limit} aktif personel içindir; şu an {count} aktif personeliniz var. Devam ederseniz işletme sahibinin personel kaydı ve en eski kayıtlar (toplam {limit}) aktif kalır, diğer personel pasife alınır (silinmez; planı yükselttiğinizde yeniden etkinleştirebilirsiniz). Devam edilsin mi?",
-      "lite_confirm": "Mini Lite'ta müşteri kaydı tutulmaz; randevu tamamlanınca veya iptal edilince veriler otomatik ve kalıcı olarak silinir. Devam etmek istiyor musunuz?"
+      "lite_confirm": "Mini Lite'ta müşteri kaydı tutulmaz; randevu tamamlanınca veya iptal edilince veriler otomatik ve kalıcı olarak silinir. Devam etmek istiyor musunuz?",
+      "lite_health_blocked": "Mini Lite, diyetisyen, doktor ve diş kliniği gibi sağlık alanındaki işletmeler için kullanılamaz; bu işletmelerin danışan/hasta kayıtlarını saklaması gerekir. Lütfen Mini veya üstü bir plan seçin."
     },
     "pwaKart": {
       "uygulamayi_telefona_ekle_wid": "Uygulamayı Telefona Ekle (Widget)",

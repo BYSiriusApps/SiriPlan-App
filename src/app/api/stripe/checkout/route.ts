@@ -8,6 +8,7 @@ import { isMobileApp } from "@/lib/mobile-app";
 import { getPricingCurrencyFromHeaders } from "@/lib/pricing";
 import { activeStaffBlockingPlan, staffBlockingMessage, staffLimitForPlan } from "@/lib/stripe/plan-guard";
 import { isEphemeralPlan } from "@/lib/data-retention";
+import { isPlanBlockedForBusinessType, SECTOR_PLAN_BLOCKED_CODE, SECTOR_PLAN_BLOCKED_MESSAGE } from "@/lib/plan-sector-rules";
 import { isBranchOrg } from "@/lib/branches";
 import { CONSENT_VERSION } from "@/lib/legal/seller";
 
@@ -99,8 +100,14 @@ export async function POST(req: NextRequest) {
     trial_ends_at?: string | null;
     stripe_subscription_id?: string | null;
     subscription_status?: string;
+    type?: string | null;
   };
   const org = (member as unknown as { org_id: string; organizations: OrgJoin }).organizations;
+
+  // Sağlık alanı işletmeleri (diyetisyen, doktor, diş kliniği) kayıt tutmayan Mini Lite'ı seçemez.
+  if (isPlanBlockedForBusinessType(plan, org?.type)) {
+    return NextResponse.json({ error: SECTOR_PLAN_BLOCKED_MESSAGE, code: SECTOR_PLAN_BLOCKED_CODE }, { status: 400 });
+  }
 
   // Zaten aktif (iptal edilmemiş) bir aboneliği olan bir org burada YENİ bir
   // Checkout Session/subscription açarsa, eski abonelik Stripe'ta arka planda

@@ -16,6 +16,7 @@ import { HomeButton } from "@/components/dashboard/HomeButton";
 import { ManageBillingButton } from "@/components/dashboard/ManageBillingButton";
 import { CancelSubscriptionButton } from "@/components/dashboard/CancelSubscriptionButton";
 import { ChangePlanButton } from "@/components/dashboard/ChangePlanButton";
+import { isPlanBlockedForBusinessType } from "@/lib/plan-sector-rules";
 import { WaUsageCard } from "@/components/dashboard/WaUsageCard";
 import { AddonsPanel } from "@/components/dashboard/AddonsPanel";
 import { getBranchInfo } from "@/lib/branches";
@@ -64,6 +65,7 @@ export default async function AbonelikPage({
     feature_api: boolean; feature_whitelabel: boolean;
     stripe_customer_id?: string | null;
     stripe_subscription_id?: string | null;
+    type?: string | null;
   };
 
   const planDetail = PLAN_DETAILS[org.plan as keyof typeof PLAN_DETAILS] || PLAN_DETAILS.trial;
@@ -239,7 +241,8 @@ export default async function AbonelikPage({
             <div className="space-y-2">
               {(() => {
                 const currentPrice = PLANS[org.plan as PlanKey].price_monthly;
-                const otherPlans = PLAN_ORDER.filter((p) => p !== org.plan);
+                // Sağlık alanı işletmeleri (diyetisyen, doktor, diş kliniği) Mini Lite'a geçemez (sunucu da doğrular).
+                const otherPlans = PLAN_ORDER.filter((p) => p !== org.plan && !isPlanBlockedForBusinessType(p, org.type));
                 const nearestUpgrade = otherPlans
                   .filter((p) => PLANS[p].price_monthly > currentPrice)
                   .sort((a, b) => PLANS[a].price_monthly - PLANS[b].price_monthly)[0];

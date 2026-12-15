@@ -4,6 +4,7 @@ import { activeStaffBlockingPlan, staffLimitForPlan } from "@/lib/stripe/plan-gu
 import { getStripe, PLANS, type PlanKey } from "@/lib/stripe/config";
 import { createClient } from "@/lib/supabase/server";
 import { isMobileApp } from "@/lib/mobile-app";
+import { isPlanBlockedForBusinessType, SECTOR_PLAN_BLOCKED_CODE, SECTOR_PLAN_BLOCKED_MESSAGE } from "@/lib/plan-sector-rules";
 
 export const dynamic = "force-dynamic";
 
@@ -37,8 +38,12 @@ export async function GET(req: NextRequest) {
     return NextResponse.json({ error: "Geçersiz plan" }, { status: 400 });
   }
 
-  type OrgJoin = { stripe_subscription_id?: string | null; subscription_status?: string; plan?: string };
+  type OrgJoin = { stripe_subscription_id?: string | null; subscription_status?: string; plan?: string; type?: string | null };
   const org = (member as unknown as { organizations: OrgJoin }).organizations;
+  // Sağlık alanı işletmeleri (diyetisyen, doktor, diş kliniği) kayıt tutmayan Mini Lite'a geçemez.
+  if (isPlanBlockedForBusinessType(plan, org?.type) && org?.plan !== plan) {
+    return NextResponse.json({ error: SECTOR_PLAN_BLOCKED_MESSAGE, code: SECTOR_PLAN_BLOCKED_CODE }, { status: 400 });
+  }
   if (!org?.stripe_subscription_id || org.subscription_status === "canceled") {
     return NextResponse.json({ error: "Aktif bir aboneliğiniz yok." }, { status: 404 });
   }
