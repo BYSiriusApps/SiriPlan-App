@@ -24,6 +24,7 @@
 - Entegrasyonlar / Integrations: https://siriplan.com/entegrasyonlar
 - Hakkımızda / About: https://siriplan.com/hakkimizda
 - Blog: https://siriplan.com/blog
+  - Salon stok takibi ve barkodla ürün satışı: https://siriplan.com/blog/salon-stok-takibi-barkodla-urun-satisi
   - Seans paketi satışı ve kalan seans takibi: https://siriplan.com/blog/seans-paketi-satisi-takibi-guzellik-salonu
   - Bekleme listesi ile boşalan saati doldurma: https://siriplan.com/blog/randevu-bekleme-listesi-bos-saat-doldurma
   - Personel maaş ve prim hesaplama: https://siriplan.com/blog/salon-personel-prim-maas-hesaplama

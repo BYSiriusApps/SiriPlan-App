@@ -24,7 +24,7 @@ Aynı nişte zaten içerik üreten rakipler bulundu: **salonmerkezi.com** (semt+
 | 5 | 19 Eki 2026 | Sektörler *(yeni kategori)* | Nail Stüdyosu, Estetik Merkezi ve Diyetisyenler İçin Randevu Sistemi Farkları | "estetik merkezi randevu sistemi", "diyetisyen randevu programı" | Sektör kategori sayfaları (`/kategori/nail`, `/kategori/estetik`, `/kategori/diyetisyen`) | ☐ |
 | 6 | 26 Eki 2026 | Büyüme | Google Haritalar'da Salonunuzu Öne Çıkarmanın 7 Yolu (Yerel SEO) | "salon google haritalar sıralama", "yerel seo kuaför" | Randevu vitrini linki (`/r/[slug]`) | ☐ |
 | 7 | 2 Kas 2026 | KVKK & Hukuk | WhatsApp Pazarlama Mesajları İçin Doğru Onay Nasıl Alınır? (İYS + KVKK) | "whatsapp pazarlama izni", "iys kvkk farkı" | İYS/KVKK opt-out altyapısı | ☐ |
-| 8 | 9 Kas 2026 | Ciro | Stok ve Barkodla Ürün Satışı: Salon Envanterini Kontrol Altına Alın | "salon stok takip programı", "barkod ürün satışı kuaför" | Barkod/stok modülü | ☐ |
+| 8 | 9 Kas 2026 | Ciro | Stok ve Barkodla Ürün Satışı: Salon Envanterini Kontrol Altına Alın | "salon stok takip programı", "barkod ürün satışı kuaför" | Barkod/stok modülü | ✅ Yayınlandı 15 Ara 2026 (`salon-stok-takibi-barkodla-urun-satisi`) |
 
 **Not (teknik):** 2 ve 5. haftalarda yeni kategoriler ("Personel Yönetimi", "Sektörler") kullanılıyor. Bu kategoriler yazılınca [src/app/[locale]/(marketing)/blog/[slug]/page.tsx](../../src/app/%5Blocale%5D/%28marketing%29/blog/%5Bslug%5D/page.tsx) içindeki `CATEGORY_COLORS` ve `CATEGORY_INTERNAL_LINKS` map'lerine birer satır eklenmeli — yoksa renk/iç-link bloğu boş kalır.
 
