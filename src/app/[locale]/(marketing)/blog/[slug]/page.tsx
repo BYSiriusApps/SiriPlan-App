@@ -13,8 +13,8 @@ type Params = { locale: string; slug: string };
 /** Kategoriye göre gövde sonrası önerilen iç linkler — topical silo kurmak için. */
 const CATEGORY_INTERNAL_LINKS: Record<string, { href: string; label: string }[]> = {
   "İpuçları": [
-    { href: "/ozellikler", label: "Tüm SiriPlan özellikleri" },
-    { href: "/kategori/kuafor", label: "Kuaförler için SiriPlan" },
+    { href: "/ozellikler", label: "Tüm SiriusPlan özellikleri" },
+    { href: "/kategori/kuafor", label: "Kuaförler için SiriusPlan" },
   ],
   "AI & Teknoloji": [
     { href: "/entegrasyonlar", label: "WhatsApp & Instagram entegrasyonları" },
@@ -22,7 +22,7 @@ const CATEGORY_INTERNAL_LINKS: Record<string, { href: string; label: string }[]>
   ],
   "Müşteri Yönetimi": [
     { href: "/ozellikler", label: "Sadakat ve müşteri skoru özellikleri" },
-    { href: "/kategori/guzellik", label: "Güzellik salonları için SiriPlan" },
+    { href: "/kategori/guzellik", label: "Güzellik salonları için SiriusPlan" },
   ],
   "KVKK & Hukuk": [
     { href: "/kvkk", label: "KVKK aydınlatma metnimiz" },
@@ -30,7 +30,7 @@ const CATEGORY_INTERNAL_LINKS: Record<string, { href: string; label: string }[]>
   ],
   "Büyüme": [
     { href: "/entegrasyonlar", label: "Instagram entegrasyonu" },
-    { href: "/kategori/nail", label: "Nail stüdyoları için SiriPlan" },
+    { href: "/kategori/nail", label: "Nail stüdyoları için SiriusPlan" },
   ],
   "Ciro": [
     { href: "/fiyatlar", label: "Planları ve fiyatları inceleyin" },
@@ -38,12 +38,12 @@ const CATEGORY_INTERNAL_LINKS: Record<string, { href: string; label: string }[]>
   ],
   "Personel Yönetimi": [
     { href: "/ozellikler", label: "Personel ve raporlama özellikleri" },
-    { href: "/kategori/kuafor", label: "Kuaförler için SiriPlan" },
+    { href: "/kategori/kuafor", label: "Kuaförler için SiriusPlan" },
   ],
   "Sektörler": [
-    { href: "/kategori/nail", label: "Nail stüdyoları için SiriPlan" },
-    { href: "/kategori/estetik", label: "Estetik merkezleri için SiriPlan" },
-    { href: "/kategori/diyetisyen", label: "Diyetisyenler için SiriPlan" },
+    { href: "/kategori/nail", label: "Nail stüdyoları için SiriusPlan" },
+    { href: "/kategori/estetik", label: "Estetik merkezleri için SiriusPlan" },
+    { href: "/kategori/diyetisyen", label: "Diyetisyenler için SiriusPlan" },
   ],
 };
 
@@ -189,7 +189,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
     publisher: {
       "@type": "Organization",
       "@id": "https://siriplan.com/#organization",
-      name: "SiriPlan",
+      name: "SiriusPlan",
       logo: {
         "@type": "ImageObject",
         url: `${SITE_BASE_URL}/icons/icon-192x192.png`,
@@ -201,7 +201,7 @@ export default async function BlogPostPage({ params }: { params: Promise<Params>
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
     itemListElement: [
-      { "@type": "ListItem", position: 1, name: "SiriPlan", item: localizedUrl("/", locale) },
+      { "@type": "ListItem", position: 1, name: "SiriusPlan", item: localizedUrl("/", locale) },
       { "@type": "ListItem", position: 2, name: "Blog", item: localizedUrl("/blog", locale) },
       { "@type": "ListItem", position: 3, name: post.title, item: postUrl },
     ],
